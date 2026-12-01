@@ -227,7 +227,7 @@ $('subBtn').onclick=function(){var c=count();
   var bad=function(m){b.disabled=false;b.textContent='제출하기';toast(m||'전송이 안 됐어요. 다시 눌러주세요')};
   fetch(EXEC,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({api:'submit',t:TOKEN,p:payload})})
    .then(function(r){return r.json()}).then(function(r){if(!r||r.error){bad(r&&r.error);return}S.done=true;S.at=r.at||'';save();sheet(doneHtml())}).catch(function(){bad()})}};
-function doneHtml(){return '<div class="done"><div class="logo">TAKEMIND</div><div class="big">Thank you</div><p>'+esc(TEAM.bride)+' 신부님, 고른 사진 '+count()+'장이 잘 전달됐어요.<br>정성껏 작업해서 연락드릴게요 ^^</p>'+(S.at?'<p style="font-size:11px">'+esc(S.at)+' 제출</p>':'')+'</div><div class="row"><button class="btn" data-x>고른 사진 다시 보기</button></div>'}
+function doneHtml(){return '<div class="done"><div class="logo">TAKEMIND</div><div class="big">Thank you</div><p>'+esc(TEAM.bride)+' 신부님, 고른 사진 '+(count()||TEAM.goal)+'장이 잘 전달됐어요.<br>정성껏 작업해서 연락드릴게요 ^^</p>'+(S.at?'<p style="font-size:11px">'+esc(S.at)+' 제출</p>':'')+'</div><div class="row"><button class="btn" data-x>고른 사진 다시 보기</button></div>'}
 $('pn').onclick=function(e){if(e.target.closest('[data-x]'))$('sheet').classList.remove('open')};
 })();
 </script>

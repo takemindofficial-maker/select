@@ -89,12 +89,11 @@ h1{font-weight:500;font-size:19px;margin:18px 0 3px;letter-spacing:-.025em}
 .toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);translate:-50% 0;background:var(--ink);color:var(--bg);font-size:12px;padding:9px 16px;border-radius:20px;z-index:80;opacity:0;transition:opacity .25s;pointer-events:none}
 .toast.on{opacity:1}
 /* 원본 받기 */
-.dl{max-width:1240px;margin:36px auto 0;border-top:1px solid var(--line);padding:26px 0 0}
-.dl h3{font-size:14px;font-weight:500;margin:0 0 4px}
+.dl{margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line)}
+.dl h3{font-size:13px;font-weight:500;margin:0 0 2px}
 .dl p{font-size:12px;color:var(--sub);margin:0 0 14px}
-.dl .g{display:grid;gap:8px;grid-template-columns:1fr}
-@media(min-width:600px){.dl .g{grid-template-columns:1fr 1fr}}
-.dl a{display:flex;flex-direction:column;justify-content:center;min-height:64px;border:1px solid var(--line);border-radius:14px;padding:10px 16px;text-decoration:none;color:var(--ink)}
+.dl .g{display:grid;gap:8px;grid-template-columns:1fr 1fr;max-width:560px}
+.dl a{display:flex;flex-direction:column;justify-content:center;min-height:58px;border:1px solid var(--line);border-radius:14px;padding:8px 14px;text-decoration:none;color:var(--ink)}
 .dl a b{font-size:14px;font-weight:500}.dl a span{font-size:11px;color:var(--sub);margin-top:2px}
 .dl a.full{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dl a.full span{color:#bbb}
 .toDl{display:inline-block;margin-top:10px;font-size:12px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
@@ -114,9 +113,10 @@ h1{font-weight:500;font-size:19px;margin:18px 0 3px;letter-spacing:-.025em}
   <div class="logo">TAKEMIND<small>ART OF THE NATURAL</small></div>
   <h1 id="ttl"></h1>
   <p class="lead" id="lead"></p>
+  <section class="dl" id="dl" style="display:none"></section>
 </header>
 <nav class="tabs" id="tabsNav"><div class="in" id="tabs"></div></nav>
-<main class="wrap"><div id="grid"><div class="load"><div class="sp"></div>사진을 불러오고 있어요</div></div><div class="more" id="more"></div><section class="dl" id="dl" style="display:none"></section></main>
+<main class="wrap"><div id="grid"><div class="load"><div class="sp"></div>사진을 불러오고 있어요</div></div><div class="more" id="more"></div></main>
 <div class="bar" id="bar" style="display:none"><div class="in">
   <div class="cnt"><b id="cn">0</b> / <span id="gl">0</span>장 골랐어요<div class="meter"><i id="mt"></i></div></div>
   <button class="btn" id="onlyBtn" aria-pressed="false">고른 것만</button>
@@ -255,14 +255,14 @@ $('subBtn').onclick=function(){var c=count();
   var bad=function(m){b.disabled=false;b.textContent='제출하기';toast(m||'전송이 안 됐어요. 다시 눌러주세요')};
   fetch(EXEC,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({api:'submit',t:TOKEN,p:payload})})
    .then(function(r){return r.json()}).then(function(r){if(!r||r.error){bad(r&&r.error);return}S.done=true;S.at=r.at||'';save();sheet(doneHtml())}).catch(function(){bad()})}};
-function doneHtml(){return '<div class="done"><div class="logo">TAKEMIND</div><div class="big">Thank you</div><p>'+esc(TEAM.bride)+' 신부님, 고른 사진 '+(count()||TEAM.goal)+'장이 잘 전달됐어요.<br>정성껏 작업해서 연락드릴게요 ^^</p>'+(S.at?'<p style="font-size:11px">'+esc(S.at)+' 제출</p>':'')+'</div>'+(hasDl()?'<p style="text-align:center">원본 사진은 페이지 맨 아래에서 PC로 받을 수 있어요.</p>':'')+'<div class="row"><button class="btn" data-x>고른 사진 다시 보기</button>'+(hasDl()?'<button class="btn main" id="goDl">원본 받기</button>':'')+'</div>'}
-$('pn').addEventListener('click',function(e){if(e.target.id==='goDl'){$('sheet').classList.remove('open');$('dl').scrollIntoView({behavior:'smooth'})}});
+function doneHtml(){return '<div class="done"><div class="logo">TAKEMIND</div><div class="big">Thank you</div><p>'+esc(TEAM.bride)+' 신부님, 고른 사진 '+(count()||TEAM.goal)+'장이 잘 전달됐어요.<br>정성껏 작업해서 연락드릴게요 ^^</p>'+(S.at?'<p style="font-size:11px">'+esc(S.at)+' 제출</p>':'')+'</div>'+(hasDl()?'<p style="text-align:center">원본 사진은 페이지 맨 위에서 PC로 받을 수 있어요.</p>':'')+'<div class="row"><button class="btn" data-x>고른 사진 다시 보기</button>'+(hasDl()?'<button class="btn main" id="goDl">원본 받기</button>':'')+'</div>'}
+$('pn').addEventListener('click',function(e){if(e.target.id==='goDl'){$('sheet').classList.remove('open');scrollTo({top:0,behavior:'smooth'})}});
 function hasDl(){var d=TEAM&&TEAM.dl;return !!(d&&((d.full||[]).length||(d.re||[]).length))}
-function dlLink(){return hasDl()?'<br><a class="toDl" href="#dl">원본 사진 받기 (PC) ↓</a>':''}
-function renderDl(){if(!hasDl())return;var d=TEAM.dl,h='<h3>원본 사진 받기</h3><p>사진이 많아 용량이 커요. <b>PC에서</b> 받아주세요. 폰에서는 위에서 넘겨 보고, 마음에 드는 사진은 크게 연 뒤 길게 눌러 저장하면 돼요.</p><div class="g">';
+function dlLink(){return ''}
+function renderDl(){if(!hasDl())return;var d=TEAM.dl,h='<h3>원본 사진 받기</h3><p>용량이 커서 <b>PC에서</b> 받아주세요. 폰에서는 아래 사진을 넘겨 보고, 마음에 드는 사진은 크게 연 뒤 길게 눌러 저장하면 돼요.</p><div class="g">';
  var nm=function(a,k){return a.length>1?' '+(k+1):''};
- (d.re||[]).forEach(function(u,k){h+='<a href="'+esc(u)+'" target="_blank" rel="noopener"><b>리사이즈 받기'+nm(d.re,k)+'</b><span>가벼운 버전 | 보관이나 SNS용</span></a>'});
- (d.full||[]).forEach(function(u,k){h+='<a class="full" href="'+esc(u)+'" target="_blank" rel="noopener"><b>원본 전체 받기'+nm(d.full,k)+'</b><span>풀사이즈 | 인화나 보관용, 용량이 아주 커요</span></a>'});
+ (d.re||[]).forEach(function(u,k){h+='<a href="'+esc(u)+'" target="_blank" rel="noopener"><b>리사이즈 받기'+nm(d.re,k)+'</b><span>가벼운 버전 | SNS용</span></a>'});
+ (d.full||[]).forEach(function(u,k){h+='<a class="full" href="'+esc(u)+'" target="_blank" rel="noopener"><b>원본 전체 받기'+nm(d.full,k)+'</b><span>풀사이즈 | 인화, 보관용</span></a>'});
  $('dl').innerHTML=h+'</div>';$('dl').style.display=''}
 $('pn').onclick=function(e){if(e.target.closest('[data-x]'))$('sheet').classList.remove('open')};
 })();

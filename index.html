@@ -96,7 +96,7 @@ h1{font-weight:500;font-size:19px;margin:18px 0 3px;letter-spacing:-.025em}
 .dl .g{display:grid;gap:8px;grid-template-columns:1fr 1fr;max-width:560px}
 .dl a{display:flex;flex-direction:column;justify-content:center;min-height:58px;border:1px solid var(--line);border-radius:14px;padding:8px 14px;text-decoration:none;color:var(--ink)}
 .dl a b{font-size:14px;font-weight:500}.dl a span{font-size:11px;color:var(--sub);margin-top:2px}
-.dl a.full{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dl a.full span{color:#bbb}
+.dl a.full{}
 .toDl{display:inline-block;margin-top:10px;font-size:12px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
@@ -329,11 +329,12 @@ function doneHtml(){return '<div class="done"><div class="logo">TAKEMIND</div><d
 $('pn').addEventListener('click',function(e){if(e.target.id==='goDl'){$('sheet').classList.remove('open');scrollTo({top:0,behavior:'smooth'})}});
 function hasDl(){var d=TEAM&&TEAM.dl;return !!(d&&((d.full||[]).length||(d.re||[]).length||(d.ref||[]).length))}
 function dlLink(){return ''}
-function renderDl(){if(!hasDl())return;var d=TEAM.dl,h='<h3>원본 사진 받기</h3><p>용량이 커서 <b>PC에서</b> 받아주세요. 폰에서는 아래 사진을 넘겨 보고, 마음에 드는 사진은 크게 연 뒤 길게 눌러 저장하면 돼요.</p><div class="g">';
+function renderDl(){if(!hasDl())return;var d=TEAM.dl,h='<h3>원본 사진 받기</h3><p>용량이 커서 <b>PC에서</b> 받아주세요. 링크는 한 달 동안 열려 있으니 그 안에 꼭 받아서 보관해 주세요. 폰에서는 아래 사진을 넘겨 보고, 마음에 드는 사진은 크게 연 뒤 길게 눌러 저장하면 돼요.</p><div class="g">';
  var nm=function(a,k){return a.length>1?' '+(k+1):''};
+ (d.full||[]).forEach(function(u,k){h+='<a class="full" href="'+esc(u)+'" target="_blank" rel="noopener"><b>원본 전체 받기'+nm(d.full,k)+'</b><span>풀사이즈 | 인화, 보관용</span></a>'});
  (d.re||[]).forEach(function(u,k){h+='<a href="'+esc(u)+'" target="_blank" rel="noopener"><b>리사이즈 받기'+nm(d.re,k)+'</b><span>가벼운 버전 | SNS용</span></a>'});
  (d.ref||[]).forEach(function(u,k){h+='<a href="'+esc(u)+'" target="_blank" rel="noopener"><b>작가 셀렉 컷 보기'+nm(d.ref,k)+'</b><span>작가가 먼저 골라본 사진</span></a>'});
- (d.full||[]).forEach(function(u,k){h+='<a class="full" href="'+esc(u)+'" target="_blank" rel="noopener"><b>원본 전체 받기'+nm(d.full,k)+'</b><span>풀사이즈 | 인화, 보관용</span></a>'});
+ 
  $('dl').innerHTML=h+'</div>';$('dl').style.display=''}
 $('pn').onclick=function(e){if(e.target.closest('[data-x]'))$('sheet').classList.remove('open')};
 })();

@@ -279,11 +279,12 @@ $('subBtn').onclick=function(){var c=count();
    .then(function(r){return r.json()}).then(function(r){if(!r||r.error){bad(r&&r.error);return}S.done=true;S.at=r.at||'';save();sheet(doneHtml())}).catch(function(){bad()})}};
 function doneHtml(){return '<div class="done"><div class="logo">TAKEMIND</div><div class="big">Thank you</div><p>'+esc(TEAM.bride)+' 신부님, 고른 사진 '+(count()||TEAM.goal)+'장이 잘 전달됐어요.<br>정성껏 작업해서 연락드릴게요 ^^</p>'+(S.at?'<p style="font-size:11px">'+esc(S.at)+' 제출</p>':'')+'</div>'+(hasDl()?'<p style="text-align:center">원본 사진은 페이지 맨 위에서 PC로 받을 수 있어요.</p>':'')+'<div class="row"><button class="btn" data-x>고른 사진 다시 보기</button>'+(hasDl()?'<button class="btn main" id="goDl">원본 받기</button>':'')+'</div>'}
 $('pn').addEventListener('click',function(e){if(e.target.id==='goDl'){$('sheet').classList.remove('open');scrollTo({top:0,behavior:'smooth'})}});
-function hasDl(){var d=TEAM&&TEAM.dl;return !!(d&&((d.full||[]).length||(d.re||[]).length))}
+function hasDl(){var d=TEAM&&TEAM.dl;return !!(d&&((d.full||[]).length||(d.re||[]).length||(d.ref||[]).length))}
 function dlLink(){return ''}
 function renderDl(){if(!hasDl())return;var d=TEAM.dl,h='<h3>원본 사진 받기</h3><p>용량이 커서 <b>PC에서</b> 받아주세요. 폰에서는 아래 사진을 넘겨 보고, 마음에 드는 사진은 크게 연 뒤 길게 눌러 저장하면 돼요.</p><div class="g">';
  var nm=function(a,k){return a.length>1?' '+(k+1):''};
  (d.re||[]).forEach(function(u,k){h+='<a href="'+esc(u)+'" target="_blank" rel="noopener"><b>리사이즈 받기'+nm(d.re,k)+'</b><span>가벼운 버전 | SNS용</span></a>'});
+ (d.ref||[]).forEach(function(u,k){h+='<a href="'+esc(u)+'" target="_blank" rel="noopener"><b>작가 추천 컷 보기'+nm(d.ref,k)+'</b><span>작가가 먼저 골라본 사진</span></a>'});
  (d.full||[]).forEach(function(u,k){h+='<a class="full" href="'+esc(u)+'" target="_blank" rel="noopener"><b>원본 전체 받기'+nm(d.full,k)+'</b><span>풀사이즈 | 인화, 보관용</span></a>'});
  $('dl').innerHTML=h+'</div>';$('dl').style.display=''}
 $('pn').onclick=function(e){if(e.target.closest('[data-x]'))$('sheet').classList.remove('open')};

@@ -167,8 +167,8 @@ var lvl=0,curSec=-1,cur=-1,LIST=[],shown=0,CH=120;
 
 function fail(m){$('grid').innerHTML='<div class="load">'+esc(m)+'</div>';$('tabsNav').style.display='none'}
 function getSel(cb,fb){fetch(EXEC+'?api=sel&t='+encodeURIComponent(TOKEN),{credentials:'omit'}).then(function(r){return r.json()}).then(cb).catch(fb)}
-if(!TOKEN){fail('링크가 올바르지 않아요. 받은 링크를 다시 눌러주세요.')}else getSel(function(d){
-  if(!d||d.error){fail(d&&d.error||'잠시 후 다시 열어주세요');return}
+var CK='tk_ph_'+TOKEN,CACHED=null,STARTED=false;try{CACHED=JSON.parse(localStorage.getItem(CK)||'null')}catch(e){}
+function boot(d){
   TEAM=d.team;TEAM.dl=d.dl||null;SECS=d.secs;PH=d.ph.map(function(a,i){return {i:i,id:a[0],n:a[1],s:a[2]}});
   load();if(d.done){S.done=true;S.at=S.at||d.at}
   // 사진 목록에 없는 번호는 정리
@@ -179,7 +179,17 @@ if(!TOKEN){fail('링크가 올바르지 않아요. 받은 링크를 다시 눌�
   $('gl').textContent=TEAM.goal;$('bar').style.display='';
   if(SECS.length<2)$('tabs').style.display='none';
   all();if(S.done)setTimeout(function(){sheet(doneHtml())},300);
-},function(){fail('사진을 불러오지 못했어요. 새로고침 해주세요.')});
+}
+if(!TOKEN){fail('링크가 올바르지 않아요. 받은 링크를 다시 눌러주세요.')}else{
+ if(CACHED&&CACHED.ph&&CACHED.ph.length){try{boot(CACHED);STARTED=true}catch(e){STARTED=false}}
+ getSel(function(d){
+  if(!d||d.error){try{localStorage.removeItem(CK)}catch(e){}fail(d&&d.error||'잠시 후 다시 열어주세요');return}
+  try{localStorage.setItem(CK,JSON.stringify(d))}catch(e){}
+  if(!STARTED){boot(d);return}
+  if((d.done&&!S.done)||d.ph.length!==CACHED.ph.length){location.reload();return}
+  if(d.dl){TEAM.dl=d.dl;renderDl()}
+ },function(){if(!STARTED)fail('사진을 불러오지 못했어요. 새로고침 해주세요.')});
+}
 
 function tabs(){if(SECS.length<2)return;var h='<button class="tab'+(curSec<0?' on':'')+'" data-s="-1">전체<b>'+(count()?'★'+count():PH.length)+'</b></button>';
  SECS.forEach(function(s,si){var k=0,c=0;PH.forEach(function(p){if(p.s===si){k++;if(S.sel[p.n])c++}});h+='<button class="tab'+(curSec===si?' on':'')+'" data-s="'+si+'">'+esc(s)+'<b>'+(c?'★'+c:k)+'</b></button>'});

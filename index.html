@@ -16,15 +16,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .top{padding:calc(env(safe-area-inset-top) + 28px) max(5vw,18px) 14px;max-width:1240px;margin:0 auto}
 .logo{font-size:10px;font-weight:500;letter-spacing:.38em;color:var(--ink)}.logo small{display:block;font-size:9px;font-weight:400;letter-spacing:.3em;color:var(--sub);margin-top:5px}
 h1{font-weight:500;font-size:19px;margin:18px 0 3px;letter-spacing:-.025em}
-.lead{color:var(--sub);font-size:12px;margin:0}
+.lead{color:var(--sub);font-size:14px;line-height:1.6;margin:0}
 .demo{display:inline-block;margin-top:10px;font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:20px;padding:3px 10px}
 .tabs{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .tabs .in{max-width:1240px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:10px max(5vw,18px);scrollbar-width:none}
-.tab{flex:none;border:0;background:none;padding:8px 14px;border-radius:20px;font-size:13px;color:var(--sub);min-height:40px}
+.tab{flex:none;border:0;background:none;padding:8px 14px;border-radius:20px;font-size:15px;color:var(--sub);min-height:40px}
 .tab.on{background:var(--ink);color:var(--bg)}
 .tab b{font-weight:500;margin-left:3px}
 .wrap{max-width:1240px;margin:0 auto;padding:14px max(5vw,18px) 140px}
-.sec{font-size:11px;color:var(--sub);margin:22px 0 8px;letter-spacing:.02em}
+.sec{font-size:13px;color:var(--sub);margin:22px 0 8px;letter-spacing:.02em}
 .sec:first-child{margin-top:4px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}}
@@ -41,7 +41,7 @@ h1{font-weight:500;font-size:19px;margin:18px 0 3px;letter-spacing:-.025em}
 .ph .memo{position:absolute;left:6px;top:7px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--pink)}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding:10px max(5vw,18px) calc(10px + env(safe-area-inset-bottom))}
 .bar .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:10px}
-.cnt{font-size:13px;color:var(--sub);flex:1}
+.cnt{font-size:14px;color:var(--sub);flex:1}
 .cnt b{font-size:19px;font-weight:500;color:var(--ink)}
 .cnt b.ov{color:#c0392b}
 .meter{height:2px;background:var(--line);border-radius:2px;margin-top:5px;overflow:hidden}
@@ -53,19 +53,19 @@ h1{font-weight:500;font-size:19px;margin:18px 0 3px;letter-spacing:-.025em}
 /* 크게 보기 */
 .view{position:fixed;inset:0;z-index:50;background:#0d0d0d;color:#eee;display:none;flex-direction:column}
 .view.open{display:flex}
-.vhead{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;font-size:12px;color:#aaa}
+.vhead{display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;font-size:14px;color:#bbb}
 .vhead button{background:none;border:0;color:#eee;min-width:44px;min-height:44px;font-size:22px}
 .stage{flex:1;position:relative;overflow:hidden;touch-action:none;display:grid;place-items:center}
 .stage img{max-width:100%;max-height:100%;transform-origin:0 0;user-select:none;-webkit-user-drag:none;will-change:transform}
 .nav{position:absolute;top:50%;translate:0 -50%;width:44px;height:64px;border:0;background:rgba(255,255,255,.06);color:#fff;font-size:20px;border-radius:6px}
 .nav.l{left:8px}.nav.r{right:8px}
 @media(max-width:600px){.nav{display:none}}
-.zoomhint{position:absolute;left:50%;bottom:10px;translate:-50% 0;white-space:nowrap;font-size:11px;color:#999;background:rgba(0,0,0,.5);padding:4px 10px;border-radius:12px;pointer-events:none;transition:opacity .4s}
+.zoomhint{position:absolute;left:50%;bottom:10px;translate:-50% 0;white-space:nowrap;font-size:13px;color:#999;background:rgba(0,0,0,.5);padding:4px 10px;border-radius:12px;pointer-events:none;transition:opacity .4s}
 .vfoot{padding:10px 12px calc(12px + env(safe-area-inset-bottom));display:grid;gap:8px;max-width:720px;width:100%;margin:0 auto}
-.stars{display:flex;justify-content:center;gap:2px}
-.stars button{background:none;border:0;width:52px;height:52px;display:grid;place-items:center;padding:0}
-.stars svg{width:32px;height:32px}
-.slab{text-align:center;font-size:11px;color:#999;min-height:16px}
+.stars{display:flex;justify-content:center;gap:14px}
+.stars button{background:none;border:0;width:64px;height:64px;display:grid;place-items:center;padding:0}
+.stars svg{width:42px;height:42px}
+.slab{text-align:center;font-size:14px;color:#bbb;min-height:16px}
 .vrow{display:flex;gap:8px}
 .vrow .btn{background:#1c1c1c;border-color:#333;color:#eee;flex:1}
 .vrow .btn.on{border-color:#fff;color:#111;background:#fff}
@@ -77,16 +77,16 @@ h1{font-weight:500;font-size:19px;margin:18px 0 3px;letter-spacing:-.025em}
 .sheet .pn{background:var(--card);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:22px 20px calc(18px + env(safe-area-inset-bottom));max-height:86vh;overflow:auto}
 @media(min-width:600px){.sheet{align-items:center}.sheet .pn{border-radius:18px}}
 .pn h2{font-size:16px;font-weight:500;margin:0 0 6px}
-.pn p{color:var(--sub);margin:0 0 12px;font-size:12px}
+.pn p{color:var(--sub);margin:0 0 12px;font-size:14px;line-height:1.6}
 .list{border-top:1px solid var(--line);margin:8px 0 14px;max-height:36vh;overflow:auto}
-.list div{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:12px}
+.list div{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
 .list span{flex:none;width:92px;color:var(--sub)}
 .pn textarea{width:100%;min-height:80px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5;font-family:inherit;padding:10px;margin-bottom:12px}
 .pn .row{display:flex;gap:8px}.pn .row .btn{flex:1}
 .warn{color:var(--pink)!important}
 .done{text-align:center;padding:16px 0 6px}
 .done .big{font-weight:300;font-size:24px;letter-spacing:.06em;margin:8px 0}
-.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);translate:-50% 0;background:var(--ink);color:var(--bg);font-size:12px;padding:9px 16px;border-radius:20px;z-index:80;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);translate:-50% 0;background:var(--ink);color:var(--bg);font-size:14px;padding:9px 16px;border-radius:20px;z-index:80;opacity:0;transition:opacity .25s;pointer-events:none}
 .toast.on{opacity:1}
 /* 원본 받기 */
 .dl{margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line)}
@@ -106,17 +106,17 @@ h1{font-weight:500;font-size:19px;margin:18px 0 3px;letter-spacing:-.025em}
 @keyframes sp{to{transform:rotate(360deg)}}
 .stage img{transition:opacity .2s}
 .vhead #vno{color:#fff}
-.ph .no{left:6px;top:5px;bottom:auto;font-size:9px;opacity:.9}
-.ph .s5{position:absolute;left:0;right:0;bottom:0;height:34px;display:flex;background:linear-gradient(transparent,rgba(0,0,0,.45))}
+.ph .no{left:6px;top:5px;bottom:auto;font-size:11px;opacity:.9}
+.ph .s5{position:absolute;left:0;right:0;bottom:0;height:44px;display:flex;background:linear-gradient(transparent,rgba(0,0,0,.45))}
 .ph .s5 button{flex:1;border:0;background:none;padding:0;display:grid;place-items:center}
-.ph .s5 svg{width:15px;height:15px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
-@media(min-width:700px){.ph .s5{height:38px}.ph .s5 svg{width:17px;height:17px}}
+.ph .s5 svg{width:22px;height:22px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+@media(min-width:700px){.ph .s5{height:46px}.ph .s5 svg{width:24px;height:24px}}
 .fb{max-width:1240px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:0 max(5vw,18px) 10px;scrollbar-width:none}
 .fb::-webkit-scrollbar,.tabs .in::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:0 12px;min-height:36px;font-size:12px;color:var(--ink);white-space:nowrap}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:0 14px;min-height:40px;font-size:14px;color:var(--ink);white-space:nowrap}
 .chip b{font-weight:600;margin-left:4px}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip:disabled{opacity:.35}
-.cnt small{display:block;font-size:11px;color:var(--sub);margin-top:1px}
+.cnt small{display:block;font-size:12px;color:var(--sub);margin-top:1px}
 </style>
 </head>
 <body>
@@ -159,8 +159,8 @@ var STAR='M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4
 var heart=function(on){return '<svg viewBox="0 0 24 24"><path d="'+STAR+'" fill="'+(on?'#111':'rgba(0,0,0,.18)')+'" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>'};
 var starSvg=function(on){return '<svg viewBox="0 0 24 24"><path d="'+STAR+'" fill="'+(on?'#fff':'none')+'" stroke="'+(on?'#fff':'#777')+'" stroke-width="1.4" stroke-linejoin="round"/></svg>'};
 var tStar=function(on){return '<svg viewBox="0 0 24 24"><path d="'+STAR+'" fill="'+(on?'#fff':'rgba(0,0,0,.15)')+'" stroke="'+(on?'#fff':'rgba(255,255,255,.85)')+'" stroke-width="1.6" stroke-linejoin="round"/></svg>'};
-var SLAB=['','고름','좋아요','아주 좋아요','꼭 넣고 싶어요','최고예요 (앨범 대표 후보)'];
-var stars=function(p){return +S.sel[p.n]||0};
+var SLAB=['','좋아요','아주 좋아요','꼭 넣고 싶어요'];
+var stars=function(p){return Math.min(3,+S.sel[p.n]||0)};
 var count=function(){return Object.keys(S.sel).length};
 function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},1800)}
 var lvl=0,curSec=-1,cur=-1,LIST=[],shown=0,CH=120;
@@ -174,7 +174,7 @@ function boot(d){
   // 사진 목록에 없는 번호는 정리
   var names={};PH.forEach(function(p){names[p.n]=1});Object.keys(S.sel).forEach(function(k){if(!names[k])delete S.sel[k]});
   $('ttl').textContent=TEAM.bride+' 신부님'+(TEAM.groom?', '+TEAM.groom+' 신랑님':'');
-  $('lead').innerHTML=esc(TEAM.kind)+' 사진 중 <b>'+TEAM.goal+'</b>장을 골라주세요. 사진 아래 별을 눌러 골라주세요. 별이 많을수록 더 마음에 드는 사진이에요.<br>넉넉히 고른 뒤 위의 [★3 이상] 같은 버튼으로 모아 보면 줄이기 쉬워요.'+(TEAM.frameReq?'<br>고른 사진 중 <b>액자 사진 1장</b>도 골라주세요.':'')+dlLink();
+  $('lead').innerHTML=esc(TEAM.kind)+' 사진 중 <b>'+TEAM.goal+'</b>장을 골라주세요. 사진 아래 별을 눌러 골라주세요. 별이 많을수록 더 마음에 드는 사진이에요.<br>넉넉히 고른 뒤 위의 [★2 이상] [★3] 버튼으로 모아 보면 줄이기 쉬워요.'+(TEAM.frameReq?'<br>고른 사진 중 <b>액자 사진 1장</b>도 골라주세요.':'')+dlLink();
   renderDl();
   $('gl').textContent=TEAM.goal;$('bar').style.display='';
   if(SECS.length<2)$('tabs').style.display='none';
@@ -196,7 +196,7 @@ function tabs(){if(SECS.length<2)return;var h='<button class="tab'+(curSec<0?' o
  $('tabs').innerHTML=h}
 function tile(p){var on=!!S.sel[p.n];
  return '<div class="ph'+(on?' sel':'')+'" id="t'+p.i+'" data-i="'+p.i+'"><img loading="lazy" src="'+th(p,400)+'" alt="'+esc(p.n)+'" onload="this.classList.add(\'ld\')" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=\''+alt(p,400)+'\'}">'+(S.memo[p.n]?'<i class="memo"></i>':'')+'<span class="no">'+esc(label(p))+(S.frame===p.n?' | 액자':'')+'</span>'+s5(p)+'</div>'}
-function s5(p){var n=stars(p),h='<div class="s5">';for(var k=1;k<=5;k++)h+='<button data-h="'+p.i+'" data-k="'+k+'" aria-label="별 '+k+'개">'+tStar(k<=n)+'</button>';return h+'</div>'}
+function s5(p){var n=stars(p),h='<div class="s5">';for(var k=1;k<=3;k++)h+='<button data-h="'+p.i+'" data-k="'+k+'" aria-label="별 '+k+'개">'+tStar(k<=n)+'</button>';return h+'</div>'}
 function grid(){LIST=PH.filter(function(p){return (curSec<0||p.s===curSec)&&(!lvl||stars(p)>=lvl)});if(lvl)LIST.sort(function(a,b){return stars(b)-stars(a)||a.i-b.i});shown=0;fbar();
  if(!LIST.length){$('grid').innerHTML='<div class="empty">'+(lvl?'별 '+lvl+'개 이상인 사진이 아직 없어요':'사진이 없어요')+'</div>';return}
  $('grid').innerHTML='';more()}
@@ -210,11 +210,11 @@ function more(){if(shown>=LIST.length)return;var end=Math.min(LIST.length,shown+
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){if(e[0].isIntersecting)more()},{rootMargin:'1200px'}).observe($('more'));
 else window.addEventListener('scroll',function(){if(innerHeight+scrollY>document.body.offsetHeight-1500)more()});
 function atLeast(k){var n=0;for(var key in S.sel)if(+S.sel[key]>=k)n++;return n}
-function fbar(){var L=[['전체',0,PH.length],['고른 사진',1,count()]];for(var k=2;k<=5;k++)L.push(['★'+k+(k<5?' 이상':''),k,atLeast(k)]);
+function fbar(){var L=[['전체',0,PH.length],['고른 사진',1,count()]];for(var k=2;k<=3;k++)L.push(['★'+k+(k<3?' 이상':''),k,atLeast(k)]);
  $('fb').innerHTML=L.map(function(a){return '<button class="chip'+(lvl===a[1]?' on':'')+'" data-l="'+a[1]+'"'+(a[1]&&!a[2]?' disabled':'')+'>'+a[0]+'<b>'+a[2]+'</b></button>'}).join('')}
 function lvN(){return lvl?atLeast(lvl):count()}
 function bar(){var c=count();var n=lvN(),g=TEAM.goal;
- $('lv').textContent=lvl>1?('★'+lvl+(lvl<5?' 이상':'')+' '+n+'장'+(n===g?' | 딱 맞아요':n<g?' | '+(g-n)+'장 모자라요':' | '+(n-g)+'장 많아요')):'';
+ $('lv').textContent=lvl>1?('★'+lvl+(lvl<3?' 이상':'')+' '+n+'장'+(n===g?' | 딱 맞아요':n<g?' | '+(g-n)+'장 모자라요':' | '+(n-g)+'장 많아요')):'';
  $('subBtn').textContent=(lvl>1&&n===g&&c>g)?'이 '+g+'장으로 제출':'제출하기';
  fbar();$('cn').textContent=c;$('cn').classList.toggle('ov',c>TEAM.goal);$('mt').style.width=Math.min(100,c/TEAM.goal*100)+'%'}
 function all(){tabs();grid();bar()}
@@ -225,7 +225,7 @@ function setStar(i,n){var p=PH[i];if(S.done){toast('이미 제출했어요');ret
  var was=count();if(n>0){S.sel[p.n]=n}else{delete S.sel[p.n];if(S.frame===p.n)S.frame=null}
  save();retile(p);tabs();bar();if(cur>=0)vstate();
  if(n>0&&was<TEAM.goal&&count()===TEAM.goal)toast(TEAM.goal+'장 다 골랐어요. 아래 [제출하기]를 눌러주세요');
- else if(n>0&&was===TEAM.goal&&count()>TEAM.goal)toast((count()-TEAM.goal)+'장 더 골랐어요. 나중에 [★3 이상] 버튼으로 줄이면 돼요')}
+ else if(n>0&&was===TEAM.goal&&count()>TEAM.goal)toast((count()-TEAM.goal)+'장 더 골랐어요. 나중에 [★2 이상] [★3] 버튼으로 줄이면 돼요')}
 function toggle(i){var p=PH[i];setStar(i,S.sel[p.n]?0:1)}
 
 $('tabs').onclick=function(e){var b=e.target.closest('.tab');if(!b)return;curSec=+b.dataset.s;all();scrollTo({top:0,behavior:'smooth'})};
@@ -243,7 +243,7 @@ function openV(i){cur=i;var p=PH[i];img.src=th(p,800);var big=new Image();big.on
  var L=vlist(),k=L.indexOf(p);$('vno').textContent=label(p);$('vpos').textContent=(SECS.length>1?SECS[p.s]+' | ':'')+(k+1)+' / '+L.length;
  $('vm').value=S.memo[p.n]||'';$('vm').disabled=!!S.done;$('view').classList.add('open');document.body.style.overflow='hidden';vstate();$('zh').style.opacity=1;setTimeout(function(){$('zh').style.opacity=0},2200);
  [1,-1].forEach(function(d){var q=L[k+d];if(q){var im=new Image();im.src=th(q,800)}})}
-function vstate(){var p=PH[cur],n=stars(p),h='';for(var k=1;k<=5;k++)h+='<button data-st="'+k+'" aria-label="별 '+k+'개">'+starSvg(k<=n)+'</button>';$('vs').innerHTML=h;$('slab').textContent=n?SLAB[n]+' | 같은 별을 한 번 더 누르면 빠져요':'별을 누르면 골라져요';
+function vstate(){var p=PH[cur],n=stars(p),h='';for(var k=1;k<=3;k++)h+='<button data-st="'+k+'" aria-label="별 '+k+'개">'+starSvg(k<=n)+'</button>';$('vs').innerHTML=h;$('slab').textContent=n?SLAB[n]+' | 같은 별을 한 번 더 누르면 빠져요':'별을 누르면 골라져요';
  $('vf').classList.toggle('on',S.frame===p.n);$('vf').textContent=(S.frame===p.n?'액자로 표시됨':'액자로 할래요')+(TEAM.frameReq?'':' (선택)')}
 function closeV(){$('view').classList.remove('open');document.body.style.overflow='';var p=PH[cur];cur=-1;if(p)retile(p);if(lvl)grid()}
 function step(d){if(cur<0)return;var L=vlist(),k=L.indexOf(PH[cur])+d;if(k<0||k>=L.length)return;var old=PH[cur];retile(old);openV(L[k].i)}
@@ -274,7 +274,7 @@ $('subBtn').onclick=function(){var c=count();
  if(lvl>1&&atLeast(lvl)===TEAM.goal&&c>TEAM.goal){var drop=c-TEAM.goal;sheet('<h2>별 '+lvl+'개 이상 '+TEAM.goal+'장으로 제출할까요?</h2><p>별이 '+lvl+'개보다 적은 '+drop+'장은 고른 사진에서 빠져요.</p><div class="row"><button class="btn" data-x>다시 볼게요</button><button class="btn main" id="keep">네, 이 '+TEAM.goal+'장으로</button></div>');
   $('keep').onclick=function(){PH.forEach(function(p){if(S.sel[p.n]&&stars(p)<lvl){delete S.sel[p.n];if(S.frame===p.n)S.frame=null}});save();all();$('subBtn').onclick()};return}
  if(c<TEAM.goal){sheet('<h2>'+(TEAM.goal-c)+'장 더 골라주세요</h2><p class="warn">'+TEAM.goal+'장을 딱 맞춰야 제출할 수 있어요. 지금 '+c+'장이에요.</p><div class="row"><button class="btn main" data-x>계속 고르기</button></div>');return}
- if(c>TEAM.goal){sheet('<h2>'+(c-TEAM.goal)+'장만 빼주세요</h2><p class="warn">'+TEAM.goal+'장을 딱 맞춰야 제출할 수 있어요. 지금 '+c+'장이에요.</p><p>위의 <b>[★2 이상]</b> <b>[★3 이상]</b> 버튼을 눌러보세요. 딱 '+TEAM.goal+'장이 되는 칸에서 <b>[이 '+TEAM.goal+'장으로 제출]</b>을 누르면 끝나요.</p><div class="row"><button class="btn main" id="trim">별점으로 정리하기</button></div>');$('trim').onclick=function(){$('sheet').classList.remove('open');var best=1;for(var k=2;k<=5;k++)if(atLeast(k)>=TEAM.goal)best=k;lvl=best;grid();bar();scrollTo({top:$('tabsNav').offsetTop,behavior:'smooth'})};return}
+ if(c>TEAM.goal){sheet('<h2>'+(c-TEAM.goal)+'장만 빼주세요</h2><p class="warn">'+TEAM.goal+'장을 딱 맞춰야 제출할 수 있어요. 지금 '+c+'장이에요.</p><p>위의 <b>[★2 이상]</b> <b>[★3]</b> 버튼을 눌러보세요. 딱 '+TEAM.goal+'장이 되는 칸에서 <b>[이 '+TEAM.goal+'장으로 제출]</b>을 누르면 끝나요.</p><div class="row"><button class="btn main" id="trim">별점으로 정리하기</button></div>');$('trim').onclick=function(){$('sheet').classList.remove('open');var best=1;for(var k=2;k<=5;k++)if(atLeast(k)>=TEAM.goal)best=k;lvl=best;grid();bar();scrollTo({top:$('tabsNav').offsetTop,behavior:'smooth'})};return}
  if(TEAM.frameReq&&!S.frame){sheet('<h2>액자 사진을 골라주세요</h2><p>고른 사진 중 하나를 크게 열고 <b>[액자로 할래요]</b>를 눌러주세요.</p><div class="row"><button class="btn main" data-x>알겠어요</button></div>');return}
  var sel=PH.filter(function(p){return S.sel[p.n]});
  sheet('<h2>이대로 제출할까요?</h2><p>'+TEAM.goal+'장'+(S.frame?', 액자 1장':'')+'. 제출하면 테이크마인드로 바로 전달되고, 그 뒤엔 바꿀 수 없어요.</p>'

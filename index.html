@@ -98,6 +98,7 @@ h1{font-weight:500;font-size:19px;margin:18px 0 3px;letter-spacing:-.025em}
 .dl a{display:flex;flex-direction:column;justify-content:center;min-height:58px;border:1px solid var(--line);border-radius:14px;padding:8px 14px;text-decoration:none;color:var(--ink)}
 .dl a b{font-size:14px;font-weight:500}.dl a span{font-size:11px;color:var(--sub);margin-top:2px}
 .dl a.full{}
+.tx{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin:12px 0 0;padding:16px;border:1px solid var(--line);border-radius:16px;text-decoration:none;color:var(--ink);background:#fafafa}.tx .t{flex:1;min-width:0}.tx b{display:block;font-size:15px;font-weight:600}.tx span{display:block;font-size:12px;color:var(--sub);margin-top:4px;line-height:1.5}.tx i{font-style:normal;flex:none;text-align:center;background:var(--ink);color:#fff;font-size:14px;font-weight:600;border-radius:22px;padding:11px 16px;white-space:nowrap}
 .toDl{display:inline-block;margin-top:10px;font-size:12px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 
@@ -157,6 +158,7 @@ html,body,.view{touch-action:manipulation}
   <h1 id="ttl"></h1>
   <p class="lead" id="lead"></p>
   <section class="dl" id="dl" style="display:none"></section>
+  <a class="tx" id="tx" href="https://tikcx.com/n/tm-4ukmbquh?v=2" target="_blank" rel="noopener" style="display:none"><div class="t"><b>본식 날 하객 사진, 한곳에 모아드려요</b><span>QR 하나로 하객분들이 찍은 사진과 영상이 두 분 앨범에 모여요. 모바일 청첩장도 무료로 만들 수 있어요. 비용은 없어요^^</span></div><i>틱스 신청하기</i></a>
 </header>
 <nav class="tabs" id="tabsNav"><div class="in" id="tabs"></div><div class="fb" id="fb"></div></nav>
 <main class="wrap"><div id="grid"><div class="load"><div class="sp"></div>사진을 불러오고 있어요</div></div><div class="more" id="more"></div></main>
@@ -207,7 +209,7 @@ function boot(d){
   var names={};PH.forEach(function(p){names[p.n]=1});Object.keys(S.sel).forEach(function(k){if(!names[k])delete S.sel[k]});
   $('ttl').textContent=TEAM.bride+' 신부님'+(TEAM.groom?', '+TEAM.groom+' 신랑님':'');
   $('lead').innerHTML=esc(TEAM.kind)+' 사진 중 <b>'+TEAM.goal+'</b>장을 골라주세요. 마음에 드는 사진은 <b>하트</b>를 누르거나 사진을 <b>두 번 톡톡</b> 눌러주세요. 한 번 누르면 크게 볼 수 있어요.'+(TEAM.frameReq?'<br>고른 사진 중 <b>액자 사진 1장</b>도 골라주세요.':'')+dlLink();
-  renderDl();
+  renderDl();$('tx').style.display=TEAM.kind==='스촬'?'':'none';
   $('gl').textContent=TEAM.goal;$('bar').style.display='';
   if(SECS.length<2)$('tabs').style.display='none';
   all();if(S.done)setTimeout(function(){sheet(doneHtml())},300);
@@ -328,7 +330,7 @@ $('subBtn').onclick=function(){var c=count();
  var sel=PH.filter(function(p){return S.sel[p.n]});
  sheet('<h2>이대로 제출할까요?</h2><p>'+TEAM.goal+'장'+(S.frame?', 액자 1장':'')+'. 제출하면 테이크마인드로 바로 전달되고, 그 뒤엔 바꿀 수 없어요.</p>'
   +'<div class="list">'+sel.map(function(p){return '<div><span>'+esc(label(p))+(S.frame===p.n?' | 액자':'')+'</span>'+esc(S.memo[p.n]||'')+'</div>'}).join('')+'</div>'
-  +'<textarea id="note" placeholder="전체 요청사항 (예: 피부톤 자연스럽게, 드레스 탑라인 정리)&#10;모바일 청첩장, 틱스를 원하시면 본식 날짜, 시간, 예식장도 적어주세요">'+esc(S.note)+'</textarea>'
+  +'<textarea id="note" placeholder="전체 요청사항 (예: 피부톤 자연스럽게, 드레스 탑라인 정리)">'+esc(S.note)+'</textarea>'
   +'<div class="row"><button class="btn" data-x>다시 볼게요</button><button class="btn main" id="go">제출하기</button></div>');
  $('note').oninput=function(e){S.note=e.target.value;save()};
  $('go').onclick=function(){var b=$('go');if(b.disabled)return;b.disabled=true;b.textContent='보내는 중...';

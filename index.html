@@ -61,6 +61,7 @@ h1{font-weight:500;font-size:19px;margin:18px 0 3px;letter-spacing:-.025em}
 .nav{position:absolute;top:50%;translate:0 -50%;width:56px;height:96px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:44px;font-weight:200;line-height:1;border-radius:12px;display:grid;place-items:center;padding:0 0 6px}
 .nav.l{left:6px}.nav.r{right:6px}
 
+.zbtn{position:absolute;top:10px;left:50%;translate:-50% 0;z-index:3;border:0;border-radius:22px;background:rgba(0,0,0,.62);color:#fff;font-size:15px;font-weight:600;padding:11px 18px;min-height:44px;display:none;white-space:nowrap;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.zbtn.on{display:block}
 .zoomhint{position:absolute;left:50%;bottom:10px;translate:-50% 0;white-space:nowrap;font-size:13px;color:#999;background:rgba(0,0,0,.5);padding:4px 10px;border-radius:12px;pointer-events:none;transition:opacity .4s}
 .vfoot{padding:10px 12px calc(12px + env(safe-area-inset-bottom));display:grid;gap:8px;max-width:720px;width:100%;margin:0 auto}
 .stars{display:flex;justify-content:center;gap:14px}
@@ -165,7 +166,7 @@ html,body,.view{touch-action:manipulation}
 </div></div>
 <div class="view" id="view" role="dialog" aria-label="사진 크게 보기">
   <div class="vhead"><span id="vno"></span><span id="vpos"></span><button id="vx" aria-label="닫기">×</button></div>
-  <div class="stage" id="stage"><img id="vimg" alt=""><button class="nav l" id="vp" aria-label="이전">‹</button><button class="nav r" id="vn" aria-label="다음">›</button><div class="zoomhint" id="zh">두 번 톡톡 누르면 하트 | 두 손가락으로 확대</div></div>
+  <div class="stage" id="stage"><img id="vimg" alt=""><button class="nav l" id="vp" aria-label="이전">‹</button><button class="nav r" id="vn" aria-label="다음">›</button><button class="zbtn" id="zr" type="button"></button><button class="zbtn" id="zb" type="button">↺ 아까처럼 다시 확대</button><div class="zoomhint" id="zh">두 번 톡톡 누르면 하트 | 두 손가락으로 확대</div></div>
   <div class="vfoot">
     <div class="vheart" id="vs"></div><div class="slab" id="slab"></div>
     <div class="vrow"><button class="btn" id="vf">액자로 할래요</button><button class="btn" id="vmb">✎ 요청사항 쓰기</button></div>
@@ -269,24 +270,27 @@ function popAt(box,on){if(!box||!on)return;var d=document.createElement('div');d
 
 /* 크게 보기 + 확대 */
 var img=$('vimg'),stage=$('stage'),z={s:1,x:0,y:0},pts=new Map(),pinch=null,pan=null,lastTap=0,swipe=null;
-function apply(){img.style.transform='translate('+z.x+'px,'+z.y+'px) scale('+z.s+')'}
+function apply(){img.style.transform='translate('+z.x+'px,'+z.y+'px) scale('+z.s+')';var on=z.s>1.02;$('zr').classList.toggle('on',on);if(on){$('zr').textContent=(Math.round(z.s*10)/10)+'배 확대 중 | 원래 크기로 ✕';$('zb').classList.remove('on')}}
 function live(on){if(on){img.classList.remove('anim');img.style.willChange='transform'}else{img.style.willChange='auto'}}
 function box(){var W=stage.clientWidth,H=stage.clientHeight,r=(img.naturalWidth||2)/(img.naturalHeight||3),cw=W,ch=W/r;if(ch>H){ch=H;cw=H*r}return{W:W,H:H,bx:(W-cw)/2,by:(H-ch)/2,cw:cw,ch:ch}}
 function clampZ(){var b=box();if(z.s<=1.02){z={s:1,x:0,y:0};return}if(z.s>6){var c=6/z.s,mx=b.W/2,my=b.H/2;z.x=mx-(mx-z.x)*c;z.y=my-(my-z.y)*c;z.s=6}
  function ax(v,bo,c,L){var w=c*z.s,st=bo*z.s;if(w<=L)return (L-w)/2-st;return Math.min(-st,Math.max(L-st-w,v))}
  z.x=ax(z.x,b.bx,b.cw,b.W);z.y=ax(z.y,b.by,b.ch,b.H)}
-function settle(){clampZ();img.classList.add('anim');apply();setTimeout(function(){img.classList.remove('anim')},300)}
-function reset(){img.classList.remove('anim');z={s:1,x:0,y:0};apply()}
+function settle(){clampZ();if(z.s>1.02&&!zTip){zTip=1;toast('확대한 채로 ‹ › 를 누르면 다음 사진도 같은 부분을 크게 볼 수 있어요')}img.classList.add('anim');apply();setTimeout(function(){img.classList.remove('anim')},300)}
+function reset(){img.classList.remove('anim');z={s:1,x:0,y:0};apply();$('zb').classList.remove('on')}
 function vlist(){return LIST.length?LIST:PH}
-function openV(i){cur=i;var p=PH[i];img.src=th(p,800);var big=new Image();big.onload=function(){if(cur!==i)return;(big.decode?big.decode():Promise.resolve()).catch(function(){}).then(function(){if(cur===i)img.src=big.src})};big.src='https://drive.google.com/thumbnail?id='+p.id+'&sz=s3200';
- img.onerror=function(){if(!img.dataset.r){img.dataset.r=1;img.src=alt(p,1600)}};img.dataset.r='';reset();
+var lastZ=null,zbT=0,zTip=0;
+function openV(i,keep){cur=i;var p=PH[i];img.onload=function(){if(z.s>1.02){clampZ();apply()}};img.src=th(p,800);var big=new Image();big.onload=function(){if(cur!==i)return;(big.decode?big.decode():Promise.resolve()).catch(function(){}).then(function(){if(cur===i)img.src=big.src})};big.src='https://drive.google.com/thumbnail?id='+p.id+'&sz=s3200';
+ img.onerror=function(){if(!img.dataset.r){img.dataset.r=1;img.src=alt(p,1600)}};img.dataset.r='';if(keep){img.classList.remove('anim');z={s:keep.s,x:keep.x,y:keep.y};apply()}else reset();
  var L=vlist(),k=L.indexOf(p);$('vno').textContent=label(p);$('vpos').textContent=(SECS.length>1?SECS[p.s]+' | ':'')+(k+1)+' / '+L.length;
  $('vm').value=S.memo[p.n]||'';$('vm').disabled=!!S.done;$('view').classList.add('open');document.body.style.overflow='hidden';vstate();$('zh').style.opacity=1;setTimeout(function(){$('zh').style.opacity=0},2200);
  [1,-1].forEach(function(d){var q=L[k+d];if(q){var im=new Image();im.src=th(q,800)}})}
 function vstate(){var p=PH[cur],on=!!S.sel[p.n];$('vs').innerHTML='<button data-st="1" aria-label="'+(on?'하트 빼기':'하트')+'">'+hSvg(on,true)+'</button>';$('slab').textContent=(on?'골랐어요 | 한 번 더 누르면 빠져요':'하트를 누르거나 사진을 두 번 톡톡')+'  |  '+count()+' / '+TEAM.goal+'장';
  vmLabel();$('vf').classList.toggle('on',S.frame===p.n);$('vf').textContent=(S.frame===p.n?'✓ 액자 사진':'액자 사진으로')}
 function closeV(){$('view').classList.remove('open');document.body.style.overflow='';var p=PH[cur];cur=-1;if(p)retile(p);if(lvl)grid()}
-function step(d){if(cur<0)return;var L=vlist(),k=L.indexOf(PH[cur])+d;if(k<0||k>=L.length)return;var old=PH[cur];retile(old);openV(L[k].i)}
+function step(d){if(cur<0)return;var L=vlist(),k=L.indexOf(PH[cur])+d;if(k<0||k>=L.length)return;var old=PH[cur];retile(old);openV(L[k].i,z.s>1.02?{s:z.s,x:z.x,y:z.y}:null)}
+$('zr').onclick=function(e){e.stopPropagation();lastZ={s:z.s,x:z.x,y:z.y};z={s:1,x:0,y:0};img.classList.add('anim');apply();setTimeout(function(){img.classList.remove('anim')},300);$('zb').classList.add('on');clearTimeout(zbT);zbT=setTimeout(function(){$('zb').classList.remove('on')},5000)};
+$('zb').onclick=function(e){e.stopPropagation();if(!lastZ)return;z={s:lastZ.s,x:lastZ.x,y:lastZ.y};clampZ();img.classList.add('anim');apply();setTimeout(function(){img.classList.remove('anim')},300)};
 $('vx').onclick=closeV;$('vp').onclick=function(){step(-1)};$('vn').onclick=function(){step(1)};
 $('vs').onclick=function(e){var b=e.target.closest('[data-st]');if(!b||cur<0)return;toggle(cur)};
 $('vf').onclick=function(){var p=PH[cur];if(S.done)return;if(!S.sel[p.n]){toast('먼저 하트를 눌러 골라주세요');return}var prev=S.frame;S.frame=S.frame===p.n?null:p.n;save();vstate();if(prev&&prev!==p.n){PH.forEach(function(q){if(q.n===prev)retile(q)})}toast(S.frame?'이 사진을 액자로 할게요':'액자 표시를 뺐어요')};
@@ -298,7 +302,7 @@ $('vm').oninput=function(){var p=PH[cur],v=$('vm').value.trim();if(v)S.memo[p.n]
 document.addEventListener('keydown',function(e){if(cur<0||e.target.tagName==='TEXTAREA')return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);if(e.key==='Escape')closeV()});
 function rel(e){var r=img.parentElement.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
 function zoomAt(px,py,ns,soft){var lx=(px-z.x)/z.s,ly=(py-z.y)/z.s;ns=soft?Math.max(.7,Math.min(8,ns)):Math.max(1,Math.min(6,ns));z.x=px-lx*ns;z.y=py-ly*ns;z.s=ns;if(!soft&&ns===1){z.x=0;z.y=0}apply()}
-stage.addEventListener('pointerdown',function(e){if(e.target.closest('.nav'))return;try{stage.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,rel(e));
+stage.addEventListener('pointerdown',function(e){if(e.target.closest('.nav,.zbtn'))return;try{stage.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,rel(e));
  live(true);if(pts.size===2){var a=Array.from(pts.values());pinch={d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),s:z.s,mx:(a[0].x+a[1].x)/2,my:(a[0].y+a[1].y)/2,zx:z.x,zy:z.y};swipe=null}
  else{var now=Date.now();if(now-lastTap<300){lastTap=0;swipe=null;pan=null;if(!S.sel[PH[cur].n])toggle(cur);if(S.sel[PH[cur].n]){var d=document.createElement('div');d.className='pop';d.innerHTML=hSvg(true);stage.appendChild(d);setTimeout(function(){d.remove()},750)}return}lastTap=now;pan={x:e.clientX,y:e.clientY,zx:z.x,zy:z.y};swipe={x:e.clientX,t:now}}});
 stage.addEventListener('pointermove',function(e){if(!pts.has(e.pointerId))return;pts.set(e.pointerId,rel(e));

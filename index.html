@@ -57,8 +57,8 @@ h1{font-weight:500;font-size:19px;margin:18px 0 3px;letter-spacing:-.025em}
 .vhead button{background:none;border:0;color:#eee;min-width:44px;min-height:44px;font-size:22px}
 .stage{flex:1;position:relative;overflow:hidden;touch-action:none;display:grid;place-items:center}
 .stage img{max-width:100%;max-height:100%;transform-origin:0 0;user-select:none;-webkit-user-drag:none;will-change:transform}
-.nav{position:absolute;top:50%;translate:0 -50%;width:44px;height:64px;border:0;background:rgba(255,255,255,.06);color:#fff;font-size:20px;border-radius:6px}
-.nav.l{left:8px}.nav.r{right:8px}
+.nav{position:absolute;top:50%;translate:0 -50%;width:56px;height:96px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:44px;font-weight:200;line-height:1;border-radius:12px;display:grid;place-items:center;padding:0 0 6px}
+.nav.l{left:6px}.nav.r{right:6px}
 @media(max-width:600px){.nav{display:none}}
 .zoomhint{position:absolute;left:50%;bottom:10px;translate:-50% 0;white-space:nowrap;font-size:13px;color:#999;background:rgba(0,0,0,.5);padding:4px 10px;border-radius:12px;pointer-events:none;transition:opacity .4s}
 .vfoot{padding:10px 12px calc(12px + env(safe-area-inset-bottom));display:grid;gap:8px;max-width:720px;width:100%;margin:0 auto}
@@ -117,6 +117,17 @@ h1{font-weight:500;font-size:19px;margin:18px 0 3px;letter-spacing:-.025em}
 .chip b{font-weight:600;margin-left:4px}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .chip:disabled{opacity:.35}
 .cnt small{display:block;font-size:12px;color:var(--sub);margin-top:1px}
+
+.ph{touch-action:manipulation}
+.ph .hb{position:absolute;right:0;bottom:0;width:52px;height:52px;border:0;background:none;display:grid;place-items:center;padding:0}
+.ph .hb svg{width:28px;height:28px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.45))}
+.ph .pop,.stage .pop{position:absolute;left:50%;top:50%;translate:-50% -50%;pointer-events:none;animation:pop .7s ease-out forwards;z-index:3}
+.ph .pop svg{width:56px;height:56px}.stage .pop svg{width:110px;height:110px}
+@keyframes pop{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.1)}60%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+.vheart{display:flex;justify-content:center}
+.vheart button{background:none;border:0;width:80px;height:72px;display:grid;place-items:center;padding:0}
+.vheart svg{width:46px;height:46px}
+.vcount{font-size:13px;color:#bbb;margin-left:auto;margin-right:8px}
 </style>
 </head>
 <body>
@@ -134,9 +145,9 @@ h1{font-weight:500;font-size:19px;margin:18px 0 3px;letter-spacing:-.025em}
 </div></div>
 <div class="view" id="view" role="dialog" aria-label="사진 크게 보기">
   <div class="vhead"><span id="vno"></span><span id="vpos"></span><button id="vx" aria-label="닫기">×</button></div>
-  <div class="stage" id="stage"><img id="vimg" alt=""><button class="nav l" id="vp" aria-label="이전">‹</button><button class="nav r" id="vn" aria-label="다음">›</button><div class="zoomhint" id="zh">두 번 탭하면 확대 | 길게 누르면 폰에 저장</div></div>
+  <div class="stage" id="stage"><img id="vimg" alt=""><button class="nav l" id="vp" aria-label="이전">‹</button><button class="nav r" id="vn" aria-label="다음">›</button><div class="zoomhint" id="zh">두 번 톡톡 누르면 하트 | 두 손가락으로 확대</div></div>
   <div class="vfoot">
-    <div class="stars" id="vs"></div><div class="slab" id="slab"></div>
+    <div class="vheart" id="vs"></div><div class="slab" id="slab"></div>
     <div class="vrow"><button class="btn" id="vf">액자로 할래요</button></div>
     <textarea id="vm" placeholder="이 사진 요청사항 (예: 팔뚝 라인 정리, 신랑님 넥타이 정리)"></textarea>
   </div>
@@ -159,8 +170,8 @@ var STAR='M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4
 var heart=function(on){return '<svg viewBox="0 0 24 24"><path d="'+STAR+'" fill="'+(on?'#111':'rgba(0,0,0,.18)')+'" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>'};
 var starSvg=function(on){return '<svg viewBox="0 0 24 24"><path d="'+STAR+'" fill="'+(on?'#fff':'none')+'" stroke="'+(on?'#fff':'#777')+'" stroke-width="1.4" stroke-linejoin="round"/></svg>'};
 var tStar=function(on){return '<svg viewBox="0 0 24 24"><path d="'+STAR+'" fill="'+(on?'#fff':'rgba(0,0,0,.15)')+'" stroke="'+(on?'#fff':'rgba(255,255,255,.85)')+'" stroke-width="1.6" stroke-linejoin="round"/></svg>'};
-var SLAB=['','좋아요','아주 좋아요','꼭 넣고 싶어요'];
-var stars=function(p){return Math.min(3,+S.sel[p.n]||0)};
+var HP='M12 20.6s-7.4-4.5-9.4-9C1.2 8.2 3.2 4.6 6.7 4.6c2.1 0 3.6 1.2 5.3 3.1 1.7-1.9 3.2-3.1 5.3-3.1 3.5 0 5.5 3.6 4.1 6.9-2 4.6-9.4 9.1-9.4 9.1z';var hSvg=function(on,dark){return '<svg viewBox="0 0 24 24"><path d="'+HP+'" fill="'+(on?'#ff2d55':(dark?'none':'rgba(0,0,0,.18)'))+'" stroke="'+(on?'#ff2d55':(dark?'#bbb':'#fff'))+'" stroke-width="1.7" stroke-linejoin="round"/></svg>'};
+var stars=function(p){return S.sel[p.n]?1:0};
 var count=function(){return Object.keys(S.sel).length};
 function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove('on')},1800)}
 var lvl=0,curSec=-1,cur=-1,LIST=[],shown=0,CH=120;
@@ -174,7 +185,7 @@ function boot(d){
   // 사진 목록에 없는 번호는 정리
   var names={};PH.forEach(function(p){names[p.n]=1});Object.keys(S.sel).forEach(function(k){if(!names[k])delete S.sel[k]});
   $('ttl').textContent=TEAM.bride+' 신부님'+(TEAM.groom?', '+TEAM.groom+' 신랑님':'');
-  $('lead').innerHTML=esc(TEAM.kind)+' 사진 중 <b>'+TEAM.goal+'</b>장을 골라주세요. 사진 아래 별을 눌러 골라주세요. 별이 많을수록 더 마음에 드는 사진이에요.<br>넉넉히 고른 뒤 위의 [★2 이상] [★3] 버튼으로 모아 보면 줄이기 쉬워요.'+(TEAM.frameReq?'<br>고른 사진 중 <b>액자 사진 1장</b>도 골라주세요.':'')+dlLink();
+  $('lead').innerHTML=esc(TEAM.kind)+' 사진 중 <b>'+TEAM.goal+'</b>장을 골라주세요. 마음에 드는 사진은 <b>하트</b>를 누르거나 사진을 <b>두 번 톡톡</b> 눌러주세요. 한 번 누르면 크게 볼 수 있어요.'+(TEAM.frameReq?'<br>고른 사진 중 <b>액자 사진 1장</b>도 골라주세요.':'')+dlLink();
   renderDl();
   $('gl').textContent=TEAM.goal;$('bar').style.display='';
   if(SECS.length<2)$('tabs').style.display='none';
@@ -191,14 +202,14 @@ if(!TOKEN){fail('링크가 올바르지 않아요. 받은 링크를 다시 눌�
  },function(){if(!STARTED)fail('사진을 불러오지 못했어요. 새로고침 해주세요.')});
 }
 
-function tabs(){if(SECS.length<2)return;var h='<button class="tab'+(curSec<0?' on':'')+'" data-s="-1">전체<b>'+(count()?'★'+count():PH.length)+'</b></button>';
- SECS.forEach(function(s,si){var k=0,c=0;PH.forEach(function(p){if(p.s===si){k++;if(S.sel[p.n])c++}});h+='<button class="tab'+(curSec===si?' on':'')+'" data-s="'+si+'">'+esc(s)+'<b>'+(c?'★'+c:k)+'</b></button>'});
+function tabs(){if(SECS.length<2)return;var h='<button class="tab'+(curSec<0?' on':'')+'" data-s="-1">전체<b>'+(count()?'♥'+count():PH.length)+'</b></button>';
+ SECS.forEach(function(s,si){var k=0,c=0;PH.forEach(function(p){if(p.s===si){k++;if(S.sel[p.n])c++}});h+='<button class="tab'+(curSec===si?' on':'')+'" data-s="'+si+'">'+esc(s)+'<b>'+(c?'♥'+c:k)+'</b></button>'});
  $('tabs').innerHTML=h}
 function tile(p){var on=!!S.sel[p.n];
  return '<div class="ph'+(on?' sel':'')+'" id="t'+p.i+'" data-i="'+p.i+'"><img loading="lazy" src="'+th(p,400)+'" alt="'+esc(p.n)+'" onload="this.classList.add(\'ld\')" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=\''+alt(p,400)+'\'}">'+(S.memo[p.n]?'<i class="memo"></i>':'')+'<span class="no">'+esc(label(p))+(S.frame===p.n?' | 액자':'')+'</span>'+s5(p)+'</div>'}
-function s5(p){var n=stars(p),h='<div class="s5">';for(var k=1;k<=3;k++)h+='<button data-h="'+p.i+'" data-k="'+k+'" aria-label="별 '+k+'개">'+tStar(k<=n)+'</button>';return h+'</div>'}
+function s5(p){var on=!!S.sel[p.n];return '<button class="hb" data-h="'+p.i+'" aria-label="'+(on?'하트 빼기':'하트')+'">'+hSvg(on)+'</button>'}
 function grid(){LIST=PH.filter(function(p){return (curSec<0||p.s===curSec)&&(!lvl||stars(p)>=lvl)});if(lvl)LIST.sort(function(a,b){return stars(b)-stars(a)||a.i-b.i});shown=0;fbar();
- if(!LIST.length){$('grid').innerHTML='<div class="empty">'+(lvl?'별 '+lvl+'개 이상인 사진이 아직 없어요':'사진이 없어요')+'</div>';return}
+ if(!LIST.length){$('grid').innerHTML='<div class="empty">'+(lvl?'아직 하트 누른 사진이 없어요':'사진이 없어요')+'</div>';return}
  $('grid').innerHTML='';more()}
 function more(){if(shown>=LIST.length)return;var end=Math.min(LIST.length,shown+CH),h='',last=shown?LIST[shown-1].s:-9;
  var g=$('grid'),box=g.lastElementChild&&g.lastElementChild.classList.contains('grid')?g.lastElementChild:null;
@@ -210,27 +221,30 @@ function more(){if(shown>=LIST.length)return;var end=Math.min(LIST.length,shown+
 if('IntersectionObserver' in window)new IntersectionObserver(function(e){if(e[0].isIntersecting)more()},{rootMargin:'1200px'}).observe($('more'));
 else window.addEventListener('scroll',function(){if(innerHeight+scrollY>document.body.offsetHeight-1500)more()});
 function atLeast(k){var n=0;for(var key in S.sel)if(+S.sel[key]>=k)n++;return n}
-function fbar(){var L=[['전체',0,PH.length],['고른 사진',1,count()]];for(var k=2;k<=3;k++)L.push(['★'+k+(k<3?' 이상':''),k,atLeast(k)]);
- $('fb').innerHTML=L.map(function(a){return '<button class="chip'+(lvl===a[1]?' on':'')+'" data-l="'+a[1]+'"'+(a[1]&&!a[2]?' disabled':'')+'>'+a[0]+'<b>'+a[2]+'</b></button>'}).join('')}
+function fbar(){var L=[['전체',0,PH.length],['♥ 고른 사진',1,count()+' / '+TEAM.goal]];
+ $('fb').innerHTML=L.map(function(a){return '<button class="chip'+(lvl===a[1]?' on':'')+'" data-l="'+a[1]+'"'+(a[1]&&!count()?' disabled':'')+'>'+a[0]+'<b>'+a[2]+'</b></button>'}).join('')}
 function lvN(){return lvl?atLeast(lvl):count()}
 function bar(){var c=count();var n=lvN(),g=TEAM.goal;
- $('lv').textContent=lvl>1?('★'+lvl+(lvl<3?' 이상':'')+' '+n+'장'+(n===g?' | 딱 맞아요':n<g?' | '+(g-n)+'장 모자라요':' | '+(n-g)+'장 많아요')):'';
- $('subBtn').textContent=(lvl>1&&n===g&&c>g)?'이 '+g+'장으로 제출':'제출하기';
+ $('lv').textContent=c===g?'딱 맞아요':c>g?(c-g)+'장 많아요 | 위의 [♥ 고른 사진]에서 하트를 눌러 빼주세요':'';
+ $('subBtn').textContent='제출하기';
  fbar();$('cn').textContent=c;$('cn').classList.toggle('ov',c>TEAM.goal);$('mt').style.width=Math.min(100,c/TEAM.goal*100)+'%'}
 function all(){tabs();grid();bar()}
 function retile(p){var t=$('t'+p.i);if(t)t.outerHTML=tile(p)}
 var CAP=function(){return Math.max(TEAM.goal*2,TEAM.goal+60)};
 function setStar(i,n){var p=PH[i];if(S.done){toast('이미 제출했어요');return}
- if(n>0&&!S.sel[p.n]&&count()>=CAP()){toast('너무 많이 골랐어요. [★2 이상] 버튼으로 줄여주세요');return}
+ if(n>0&&!S.sel[p.n]&&count()>=CAP()){toast('너무 많이 골랐어요. [♥ 고른 사진]에서 조금 빼주세요');return}
  var was=count();if(n>0){S.sel[p.n]=n}else{delete S.sel[p.n];if(S.frame===p.n)S.frame=null}
  save();retile(p);tabs();bar();if(cur>=0)vstate();
  if(n>0&&was<TEAM.goal&&count()===TEAM.goal)toast(TEAM.goal+'장 다 골랐어요. 아래 [제출하기]를 눌러주세요');
- else if(n>0&&was===TEAM.goal&&count()>TEAM.goal)toast((count()-TEAM.goal)+'장 더 골랐어요. 나중에 [★2 이상] [★3] 버튼으로 줄이면 돼요')}
+ else if(n>0&&was===TEAM.goal&&count()>TEAM.goal)toast((count()-TEAM.goal)+'장 더 골랐어요. 나중에 [♥ 고른 사진]에서 빼면 돼요')}
 function toggle(i){var p=PH[i];setStar(i,S.sel[p.n]?0:1)}
 
 $('tabs').onclick=function(e){var b=e.target.closest('.tab');if(!b)return;curSec=+b.dataset.s;all();scrollTo({top:0,behavior:'smooth'})};
 $('fb').onclick=function(e){var b=e.target.closest('[data-l]');if(!b||b.disabled)return;lvl=+b.dataset.l;grid();bar();scrollTo({top:$('tabsNav').offsetTop,behavior:'smooth'})};
-$('grid').onclick=function(e){var h=e.target.closest('[data-h]');if(h){var i=+h.dataset.h,k=+h.dataset.k||1;setStar(i,stars(PH[i])===k?0:k);return}var c=e.target.closest('.ph');if(c)openV(+c.dataset.i)};
+var gT=null,gI=-1;$('grid').onclick=function(e){var h=e.target.closest('[data-h]');if(h){clearTimeout(gT);gI=-1;toggle(+h.dataset.h);return}var c=e.target.closest('.ph');if(!c)return;var i=+c.dataset.i;
+ if(gI===i){clearTimeout(gT);gI=-1;if(!S.sel[PH[i].n])toggle(i);popAt($('t'+i),!!S.sel[PH[i].n]);return}
+ clearTimeout(gT);gI=i;gT=setTimeout(function(){gI=-1;openV(i)},260)};
+function popAt(box,on){if(!box||!on)return;var d=document.createElement('div');d.className='pop';d.innerHTML=hSvg(true);box.appendChild(d);setTimeout(function(){d.remove()},750)}
 
 
 /* 크게 보기 + 확대 */
@@ -243,20 +257,20 @@ function openV(i){cur=i;var p=PH[i];img.src=th(p,800);var big=new Image();big.on
  var L=vlist(),k=L.indexOf(p);$('vno').textContent=label(p);$('vpos').textContent=(SECS.length>1?SECS[p.s]+' | ':'')+(k+1)+' / '+L.length;
  $('vm').value=S.memo[p.n]||'';$('vm').disabled=!!S.done;$('view').classList.add('open');document.body.style.overflow='hidden';vstate();$('zh').style.opacity=1;setTimeout(function(){$('zh').style.opacity=0},2200);
  [1,-1].forEach(function(d){var q=L[k+d];if(q){var im=new Image();im.src=th(q,800)}})}
-function vstate(){var p=PH[cur],n=stars(p),h='';for(var k=1;k<=3;k++)h+='<button data-st="'+k+'" aria-label="별 '+k+'개">'+starSvg(k<=n)+'</button>';$('vs').innerHTML=h;$('slab').textContent=n?SLAB[n]+' | 같은 별을 한 번 더 누르면 빠져요':'별을 누르면 골라져요';
+function vstate(){var p=PH[cur],on=!!S.sel[p.n];$('vs').innerHTML='<button data-st="1" aria-label="'+(on?'하트 빼기':'하트')+'">'+hSvg(on,true)+'</button>';$('slab').textContent=(on?'골랐어요 | 한 번 더 누르면 빠져요':'하트를 누르거나 사진을 두 번 톡톡')+'  |  '+count()+' / '+TEAM.goal+'장';
  $('vf').classList.toggle('on',S.frame===p.n);$('vf').textContent=(S.frame===p.n?'액자로 표시됨':'액자로 할래요')+(TEAM.frameReq?'':' (선택)')}
 function closeV(){$('view').classList.remove('open');document.body.style.overflow='';var p=PH[cur];cur=-1;if(p)retile(p);if(lvl)grid()}
 function step(d){if(cur<0)return;var L=vlist(),k=L.indexOf(PH[cur])+d;if(k<0||k>=L.length)return;var old=PH[cur];retile(old);openV(L[k].i)}
 $('vx').onclick=closeV;$('vp').onclick=function(){step(-1)};$('vn').onclick=function(){step(1)};
-$('vs').onclick=function(e){var b=e.target.closest('[data-st]');if(!b||cur<0)return;var k=+b.dataset.st,p=PH[cur];setStar(cur,stars(p)===k?0:k)};
-$('vf').onclick=function(){var p=PH[cur];if(S.done)return;if(!S.sel[p.n]){toast('먼저 별을 눌러 골라주세요');return}var prev=S.frame;S.frame=S.frame===p.n?null:p.n;save();vstate();if(prev&&prev!==p.n){PH.forEach(function(q){if(q.n===prev)retile(q)})}toast(S.frame?'이 사진을 액자로 할게요':'액자 표시를 뺐어요')};
+$('vs').onclick=function(e){var b=e.target.closest('[data-st]');if(!b||cur<0)return;toggle(cur)};
+$('vf').onclick=function(){var p=PH[cur];if(S.done)return;if(!S.sel[p.n]){toast('먼저 하트를 눌러 골라주세요');return}var prev=S.frame;S.frame=S.frame===p.n?null:p.n;save();vstate();if(prev&&prev!==p.n){PH.forEach(function(q){if(q.n===prev)retile(q)})}toast(S.frame?'이 사진을 액자로 할게요':'액자 표시를 뺐어요')};
 $('vm').oninput=function(){var p=PH[cur],v=$('vm').value.trim();if(v)S.memo[p.n]=v;else delete S.memo[p.n];save()};
 document.addEventListener('keydown',function(e){if(cur<0||e.target.tagName==='TEXTAREA')return;if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);if(e.key==='Escape')closeV()});
 function rel(e){var r=img.parentElement.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
 function zoomAt(px,py,ns){var ox=img.offsetLeft,oy=img.offsetTop;var lx=(px-ox-z.x)/z.s,ly=(py-oy-z.y)/z.s;ns=Math.max(1,Math.min(6,ns));z.x=px-ox-lx*ns;z.y=py-oy-ly*ns;z.s=ns;if(ns===1){z.x=0;z.y=0}apply()}
 stage.addEventListener('pointerdown',function(e){if(e.target.closest('.nav'))return;stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,rel(e));
  if(pts.size===2){var a=Array.from(pts.values());pinch={d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),s:z.s};swipe=null}
- else{var now=Date.now();if(now-lastTap<300){var p=rel(e);zoomAt(p.x,p.y,z.s>1?1:3);lastTap=0;return}lastTap=now;pan={x:e.clientX,y:e.clientY,zx:z.x,zy:z.y};swipe={x:e.clientX,t:now}}});
+ else{var now=Date.now();if(now-lastTap<300){lastTap=0;swipe=null;pan=null;if(!S.sel[PH[cur].n])toggle(cur);if(S.sel[PH[cur].n]){var d=document.createElement('div');d.className='pop';d.innerHTML=hSvg(true);stage.appendChild(d);setTimeout(function(){d.remove()},750)}return}lastTap=now;pan={x:e.clientX,y:e.clientY,zx:z.x,zy:z.y};swipe={x:e.clientX,t:now}}});
 stage.addEventListener('pointermove',function(e){if(!pts.has(e.pointerId))return;pts.set(e.pointerId,rel(e));
  if(pinch&&pts.size===2){var a=Array.from(pts.values());var d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);zoomAt((a[0].x+a[1].x)/2,(a[0].y+a[1].y)/2,pinch.s*d/pinch.d)}
  else if(pan&&z.s>1){z.x=pan.zx+(e.clientX-pan.x);z.y=pan.zy+(e.clientY-pan.y);apply()}});
@@ -271,14 +285,14 @@ function sheet(h){$('pn').innerHTML=h;$('sheet').classList.add('open')}
 $('sheet').onclick=function(e){if(e.target.id==='sheet')$('sheet').classList.remove('open')};
 $('subBtn').onclick=function(){var c=count();
  if(S.done){sheet(doneHtml());return}
- if(lvl>1&&atLeast(lvl)===TEAM.goal&&c>TEAM.goal){var drop=c-TEAM.goal;sheet('<h2>별 '+lvl+'개 이상 '+TEAM.goal+'장으로 제출할까요?</h2><p>별이 '+lvl+'개보다 적은 '+drop+'장은 고른 사진에서 빠져요.</p><div class="row"><button class="btn" data-x>다시 볼게요</button><button class="btn main" id="keep">네, 이 '+TEAM.goal+'장으로</button></div>');
+ if(false){var drop=c-TEAM.goal;sheet('<h2>별 '+lvl+'개 이상 '+TEAM.goal+'장으로 제출할까요?</h2><p>별이 '+lvl+'개보다 적은 '+drop+'장은 고른 사진에서 빠져요.</p><div class="row"><button class="btn" data-x>다시 볼게요</button><button class="btn main" id="keep">네, 이 '+TEAM.goal+'장으로</button></div>');
   $('keep').onclick=function(){PH.forEach(function(p){if(S.sel[p.n]&&stars(p)<lvl){delete S.sel[p.n];if(S.frame===p.n)S.frame=null}});save();all();$('subBtn').onclick()};return}
  if(c<TEAM.goal){sheet('<h2>'+(TEAM.goal-c)+'장 더 골라주세요</h2><p class="warn">'+TEAM.goal+'장을 딱 맞춰야 제출할 수 있어요. 지금 '+c+'장이에요.</p><div class="row"><button class="btn main" data-x>계속 고르기</button></div>');return}
- if(c>TEAM.goal){sheet('<h2>'+(c-TEAM.goal)+'장만 빼주세요</h2><p class="warn">'+TEAM.goal+'장을 딱 맞춰야 제출할 수 있어요. 지금 '+c+'장이에요.</p><p>위의 <b>[★2 이상]</b> <b>[★3]</b> 버튼을 눌러보세요. 딱 '+TEAM.goal+'장이 되는 칸에서 <b>[이 '+TEAM.goal+'장으로 제출]</b>을 누르면 끝나요.</p><div class="row"><button class="btn main" id="trim">별점으로 정리하기</button></div>');$('trim').onclick=function(){$('sheet').classList.remove('open');var best=1;for(var k=2;k<=5;k++)if(atLeast(k)>=TEAM.goal)best=k;lvl=best;grid();bar();scrollTo({top:$('tabsNav').offsetTop,behavior:'smooth'})};return}
+ if(c>TEAM.goal){sheet('<h2>'+(c-TEAM.goal)+'장만 빼주세요</h2><p class="warn">'+TEAM.goal+'장을 딱 맞춰야 제출할 수 있어요. 지금 '+c+'장이에요.</p><p>고른 사진만 모아서 보여드릴게요. 빼고 싶은 사진의 하트를 한 번 더 누르면 빠져요.</p><div class="row"><button class="btn main" id="trim">고른 사진만 보기</button></div>');$('trim').onclick=function(){$('sheet').classList.remove('open');lvl=1;grid();bar();scrollTo({top:$('tabsNav').offsetTop,behavior:'smooth'})};return}
  if(TEAM.frameReq&&!S.frame){sheet('<h2>액자 사진을 골라주세요</h2><p>고른 사진 중 하나를 크게 열고 <b>[액자로 할래요]</b>를 눌러주세요.</p><div class="row"><button class="btn main" data-x>알겠어요</button></div>');return}
  var sel=PH.filter(function(p){return S.sel[p.n]});
  sheet('<h2>이대로 제출할까요?</h2><p>'+TEAM.goal+'장'+(S.frame?', 액자 1장':'')+'. 제출하면 테이크마인드로 바로 전달되고, 그 뒤엔 바꿀 수 없어요.</p>'
-  +'<div class="list">'+sel.map(function(p){return '<div><span>'+esc(label(p))+' ★'+stars(p)+(S.frame===p.n?' | 액자':'')+'</span>'+esc(S.memo[p.n]||'')+'</div>'}).join('')+'</div>'
+  +'<div class="list">'+sel.map(function(p){return '<div><span>'+esc(label(p))+(S.frame===p.n?' | 액자':'')+'</span>'+esc(S.memo[p.n]||'')+'</div>'}).join('')+'</div>'
   +'<textarea id="note" placeholder="전체 요청사항 (예: 피부톤 자연스럽게, 신부 드레스 탑라인 정리)">'+esc(S.note)+'</textarea>'
   +'<div class="row"><button class="btn" data-x>다시 볼게요</button><button class="btn main" id="go">제출하기</button></div>');
  $('note').oninput=function(e){S.note=e.target.value;save()};

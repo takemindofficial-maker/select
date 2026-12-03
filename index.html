@@ -186,8 +186,13 @@ var TEAM,SECS=[],PH=[],S={sel:{},memo:{},frame:null,note:'',done:false,at:''};
 var KEY='tk_sel_'+TOKEN;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{var v=JSON.parse(localStorage.getItem(KEY)||'null');if(v)S=Object.assign(S,v)}catch(e){}}
-function th(p,w){return 'https://drive.google.com/thumbnail?id='+p.id+'&sz=w'+w}
-function alt(p,w){return 'https://lh3.googleusercontent.com/d/'+p.id+'=w'+w}
+function th(p,w){return 'https://lh3.googleusercontent.com/d/'+p.id+'=w'+w}
+function alt(p,w){return 'https://drive.google.com/thumbnail?id='+p.id+'&sz=w'+w}
+// 화면 크기에 맞춘 사진 (폰은 보통 1200~1600, 확대할 때만 3200)
+var SW=Math.min(1600,Math.max(800,Math.ceil(Math.max(screen.width,screen.height)*(window.devicePixelRatio||1)/400)*400));
+function fit(p){return th(p,SW)}function full(p){return 'https://lh3.googleusercontent.com/d/'+p.id+'=s3200'}
+var PRE={};function pre(u){if(PRE[u])return PRE[u];var im=new Image();im.decoding='async';PRE[u]=new Promise(function(ok){im.onload=function(){(im.decode?im.decode():Promise.resolve()).catch(function(){}).then(function(){ok(u)})};im.onerror=function(){ok(null)}});im.src=u;return PRE[u]}
+var bigT=0;function wantBig(i){if(cur!==i)return;var p=PH[i],u=full(p);if(img.dataset.lv==='3')return;pre(u).then(function(r){if(r&&cur===i){img.src=r;img.dataset.lv='3'}})}
 var label=function(p){var m=String(p.n).match(/(\d{3,6})(?!.*\d)/);return m?m[1]:p.n.replace(/^takemind[\s_\-]*/i,'')};
 var STAR='M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z';
 var heart=function(on){return '<svg viewBox="0 0 24 24"><path d="'+STAR+'" fill="'+(on?'#111':'rgba(0,0,0,.18)')+'" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>'};
@@ -278,15 +283,17 @@ function box(){var W=stage.clientWidth,H=stage.clientHeight,r=(img.naturalWidth|
 function clampZ(){var b=box();if(z.s<=1.02){z={s:1,x:0,y:0};return}if(z.s>6){var c=6/z.s,mx=b.W/2,my=b.H/2;z.x=mx-(mx-z.x)*c;z.y=my-(my-z.y)*c;z.s=6}
  function ax(v,bo,c,L){var w=c*z.s,st=bo*z.s;if(w<=L)return (L-w)/2-st;return Math.min(-st,Math.max(L-st-w,v))}
  z.x=ax(z.x,b.bx,b.cw,b.W);z.y=ax(z.y,b.by,b.ch,b.H)}
-function settle(){clampZ();if(z.s>1.02&&!zTip){zTip=1;toast('확대한 채로 ‹ › 를 누르면 다음 사진도 같은 부분을 크게 볼 수 있어요')}img.classList.add('anim');apply();setTimeout(function(){img.classList.remove('anim')},300)}
+function settle(){clampZ();if(z.s>1.2&&cur>=0)wantBig(cur);if(z.s>1.02&&!zTip){zTip=1;toast('확대한 채로 ‹ › 를 누르면 다음 사진도 같은 부분을 크게 볼 수 있어요')}img.classList.add('anim');apply();setTimeout(function(){img.classList.remove('anim')},300)}
 function reset(){img.classList.remove('anim');z={s:1,x:0,y:0};apply();$('zb').classList.remove('on')}
 function vlist(){return LIST.length?LIST:PH}
 var lastZ=null,zbT=0,zTip=0;
-function openV(i,keep){cur=i;var p=PH[i];img.onload=function(){if(z.s>1.02){clampZ();apply()}};img.src=th(p,800);var big=new Image();big.onload=function(){if(cur!==i)return;(big.decode?big.decode():Promise.resolve()).catch(function(){}).then(function(){if(cur===i)img.src=big.src})};big.src='https://drive.google.com/thumbnail?id='+p.id+'&sz=s3200';
- img.onerror=function(){if(!img.dataset.r){img.dataset.r=1;img.src=alt(p,1600)}};img.dataset.r='';if(keep){img.classList.remove('anim');z={s:keep.s,x:keep.x,y:keep.y};apply()}else reset();
+function openV(i,keep){cur=i;var p=PH[i];img.onload=function(){if(z.s>1.02){clampZ();apply()}};img.src=th(p,400);img.dataset.lv='1';
+ pre(fit(p)).then(function(r){if(r&&cur===i&&img.dataset.lv==='1'){img.src=r;img.dataset.lv='2'}});
+ clearTimeout(bigT);if(keep&&keep.s>1.02)wantBig(i);else bigT=setTimeout(function(){wantBig(i)},1500);
+ img.onerror=function(){if(!img.dataset.r){img.dataset.r=1;img.src=alt(p,1600);img.dataset.lv='2'}};img.dataset.r='';if(keep){img.classList.remove('anim');z={s:keep.s,x:keep.x,y:keep.y};apply()}else reset();
  var L=vlist(),k=L.indexOf(p);$('vno').textContent=label(p);$('vpos').textContent=(SECS.length>1?SECS[p.s]+' | ':'')+(k+1)+' / '+L.length;
  $('vm').value=S.memo[p.n]||'';$('vm').disabled=!!S.done;$('view').classList.add('open');document.body.style.overflow='hidden';vstate();$('zh').style.opacity=1;setTimeout(function(){$('zh').style.opacity=0},2200);
- [1,-1].forEach(function(d){var q=L[k+d];if(q){var im=new Image();im.src=th(q,800)}})}
+ [1,-1,2].forEach(function(d){var q=L[k+d];if(q)pre(fit(q))})}
 function vstate(){var p=PH[cur],on=!!S.sel[p.n];$('vs').innerHTML='<button data-st="1" aria-label="'+(on?'하트 빼기':'하트')+'">'+hSvg(on,true)+'</button>';$('slab').textContent=(on?'골랐어요 | 한 번 더 누르면 빠져요':'하트를 누르거나 사진을 두 번 톡톡')+'  |  '+count()+' / '+TEAM.goal+'장';
  vmLabel();$('vf').classList.toggle('on',S.frame===p.n);$('vf').textContent=(S.frame===p.n?'✓ 액자 사진':'액자 사진으로')}
 function closeV(){$('view').classList.remove('open');document.body.style.overflow='';var p=PH[cur];cur=-1;if(p)retile(p);if(lvl)grid()}
@@ -306,11 +313,15 @@ function rel(e){var r=img.parentElement.getBoundingClientRect();return{x:e.clien
 function zoomAt(px,py,ns,soft){var lx=(px-z.x)/z.s,ly=(py-z.y)/z.s;ns=soft?Math.max(.7,Math.min(8,ns)):Math.max(1,Math.min(6,ns));z.x=px-lx*ns;z.y=py-ly*ns;z.s=ns;if(!soft&&ns===1){z.x=0;z.y=0}apply()}
 stage.addEventListener('pointerdown',function(e){if(e.target.closest('.nav,.zbtn'))return;try{stage.setPointerCapture(e.pointerId)}catch(_){}pts.set(e.pointerId,rel(e));
  live(true);if(pts.size===2){var a=Array.from(pts.values());pinch={d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),s:z.s,mx:(a[0].x+a[1].x)/2,my:(a[0].y+a[1].y)/2,zx:z.x,zy:z.y};swipe=null}
- else{var now=Date.now();if(now-lastTap<300){lastTap=0;swipe=null;pan=null;if(!S.sel[PH[cur].n])toggle(cur);if(S.sel[PH[cur].n]){var d=document.createElement('div');d.className='pop';d.innerHTML=hSvg(true);stage.appendChild(d);setTimeout(function(){d.remove()},750)}return}lastTap=now;pan={x:e.clientX,y:e.clientY,zx:z.x,zy:z.y};swipe={x:e.clientX,t:now}}});
+ else{var now=Date.now();if(now-lastTap<300){lastTap=0;swipe=null;pan=null;if(!S.sel[PH[cur].n])toggle(cur);if(S.sel[PH[cur].n]){var d=document.createElement('div');d.className='pop';d.innerHTML=hSvg(true);stage.appendChild(d);setTimeout(function(){d.remove()},750)}return}lastTap=now;pan={x:e.clientX,y:e.clientY,zx:z.x,zy:z.y};swipe={x:e.clientX,t:now};tapD={x:e.clientX,y:e.clientY,t:now}}});
 stage.addEventListener('pointermove',function(e){if(!pts.has(e.pointerId))return;pts.set(e.pointerId,rel(e));
  if(pinch&&pts.size===2){var a=Array.from(pts.values());var d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);var mx=(a[0].x+a[1].x)/2,my=(a[0].y+a[1].y)/2,ns=Math.max(.7,Math.min(8,pinch.s*d/pinch.d)),lx=(pinch.mx-pinch.zx)/pinch.s,ly=(pinch.my-pinch.zy)/pinch.s;z.s=ns;z.x=mx-lx*ns;z.y=my-ly*ns;apply()}
  else if(pan&&z.s>1.02&&!pinch){z.x=pan.zx+(e.clientX-pan.x);z.y=pan.zy+(e.clientY-pan.y);apply()}});
-function up(e){pts.delete(e.pointerId);if(pts.size===1&&pinch){var q=Array.from(pts.values())[0];pan={x:q.x+stage.getBoundingClientRect().left,y:q.y+stage.getBoundingClientRect().top,zx:z.x,zy:z.y}}if(pts.size<2)pinch=null;
+var tapD=null;
+// 확대한 상태에서 사진 밖 빈 곳을 톡 누르면 원래 크기로
+function onPhoto(cx,cy){var r=stage.getBoundingClientRect(),nw=img.naturalWidth||1,nh=img.naturalHeight||1,k=Math.min(r.width/nw,r.height/nh),w=nw*k,h=nh*k,ox=(r.width-w)/2,oy=(r.height-h)/2;var x=(cx-r.left-z.x)/z.s,y=(cy-r.top-z.y)/z.s;return x>=ox&&x<=ox+w&&y>=oy&&y<=oy+h}
+function up(e){var td=tapD;tapD=null;if(td&&pts.size===1&&!pinch&&z.s>1.02&&Math.hypot(e.clientX-td.x,e.clientY-td.y)<10&&Date.now()-td.t<350&&!onPhoto(e.clientX,e.clientY)){pts.delete(e.pointerId);pan=null;swipe=null;live(false);$('zr').onclick({stopPropagation:function(){}});return}
+ pts.delete(e.pointerId);if(pts.size===1&&pinch){var q=Array.from(pts.values())[0];pan={x:q.x+stage.getBoundingClientRect().left,y:q.y+stage.getBoundingClientRect().top,zx:z.x,zy:z.y}}if(pts.size<2)pinch=null;
  if(pts.size===0){live(false);if(z.s!==1||z.x||z.y)settle()}
  if(swipe&&z.s===1&&pts.size===0){var dx=e.clientX-swipe.x;if(Math.abs(dx)>60&&Date.now()-swipe.t<600)step(dx<0?1:-1)}
  if(pts.size===0){pan=null;swipe=null}}

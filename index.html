@@ -317,8 +317,8 @@ function reset(){img.classList.remove('anim');z={s:1,x:0,y:0};apply();$('zb').cl
 function vlist(){return LIST.length?LIST:PH}
 var lastZ=null,zbT=0,zTip=0;
 var holding=false,hintN=0,LY=0,locked=false;
-function lockS(){if(locked)return;locked=true;LY=window.scrollY||0;var b=document.body.style;b.position='fixed';b.top=(-LY)+'px';b.left='0';b.right='0';b.width='100%';b.overflow='hidden';document.documentElement.style.overscrollBehavior='none'}
-function unlockS(){if(!locked)return;locked=false;var b=document.body.style;b.position='';b.top='';b.left='';b.right='';b.width='';b.overflow='';document.documentElement.style.overscrollBehavior='';window.scrollTo(0,LY)}
+function lockS(){if(locked)return;locked=true;LY=window.scrollY||0;document.body.style.overflow='hidden';document.documentElement.style.overscrollBehavior='none'}
+function unlockS(){if(!locked)return;locked=false;document.body.style.overflow='';document.documentElement.style.overscrollBehavior='';if(Math.abs((window.scrollY||0)-LY)>2)window.scrollTo(0,LY)}
 function openV(i,keep,hold){cur=i;var p=PH[i];if(hold){holding=true;img.style.visibility='hidden'}img.onload=function(){if(z.s>1.02){clampZ();apply()}};var b0=best(p);img.src=b0;img.dataset.lv=b0===fit(p)?'2':'1';
  pre(fit(p)).then(function(r){if(r&&cur===i&&img.dataset.lv==='1'){img.src=r;img.dataset.lv='2'}});
  clearTimeout(bigT);if(keep&&keep.s>1.02)wantBig(i);else bigT=setTimeout(function(){wantBig(i)},1500);

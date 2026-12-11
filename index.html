@@ -179,7 +179,7 @@ html,body,.view{touch-action:manipulation}
   <div class="stage" id="stage"><img id="vside0" class="side" alt=""><img id="vside1" class="side" alt=""><img id="vimg" alt=""><button class="nav l" id="vp" aria-label="이전">‹</button><button class="nav r" id="vn" aria-label="다음">›</button><button class="zbtn" id="zr" type="button"></button><button class="zbtn" id="zb" type="button">↺ 아까처럼 다시 확대</button><div class="zoomhint" id="zh">두 번 톡톡 누르면 하트 | 두 손가락으로 확대</div></div>
   <div class="vfoot">
     <div class="vheart" id="vs"></div><div class="slab" id="slab"></div>
-    <div class="vrow"><button class="btn" id="vf">액자로 할래요</button><button class="btn" id="vmb">✎ 요청사항 쓰기</button></div>
+    <div class="vrow"><button class="btn" id="vf">액자 사진으로</button><button class="btn" id="vmb">✎ 요청사항 쓰기</button></div>
   </div>
 </div>
 <div class="mpanel" id="mp"><div class="mpin"><div class="mph"><b id="mpT">요청사항</b><button class="btn main" id="mpX">완료</button></div><textarea id="vm" placeholder="이 사진에 바라는 점을 편하게 적어주세요"></textarea><p class="mpx">예: 팔뚝 라인 정리, 신랑님 넥타이 정리, 뒤에 지나가는 사람 지워주세요</p></div></div>
@@ -360,7 +360,7 @@ $('subBtn').onclick=function(){var c=count();
   $('keep').onclick=function(){PH.forEach(function(p){if(S.sel[p.n]&&stars(p)<lvl){delete S.sel[p.n];if(S.frame===p.n)S.frame=null}});save();all();$('subBtn').onclick()};return}
  if(c<TEAM.goal){sheet('<h2>'+(TEAM.goal-c)+'장 더 골라주세요</h2><p class="warn">'+TEAM.goal+'장을 딱 맞춰야 제출할 수 있어요. 지금 '+c+'장이에요.</p><div class="row"><button class="btn main" data-x>계속 고르기</button></div>');return}
  if(c>TEAM.goal){sheet('<h2>'+(c-TEAM.goal)+'장만 빼주세요</h2><p class="warn">'+TEAM.goal+'장을 딱 맞춰야 제출할 수 있어요. 지금 '+c+'장이에요.</p><p>고른 사진만 모아서 보여드릴게요. 빼고 싶은 사진의 하트를 한 번 더 누르면 빠져요.</p><div class="row"><button class="btn main" id="trim">고른 사진만 보기</button></div>');$('trim').onclick=function(){$('sheet').classList.remove('open');lvl=1;grid();bar();scrollTo({top:$('tabsNav').offsetTop,behavior:'smooth'})};return}
- if(TEAM.frameReq&&!S.frame){sheet('<h2>액자 사진을 골라주세요</h2><p>고른 사진 중 하나를 크게 열고 <b>[액자로 할래요]</b>를 눌러주세요.</p><div class="row"><button class="btn main" data-x>알겠어요</button></div>');return}
+ if(TEAM.frameReq&&!S.frame){sheet('<h2>액자 사진을 골라주세요</h2><p>고른 사진 중 하나를 크게 열고 <b>[액자 사진으로]</b>를 눌러주세요.</p><div class="row"><button class="btn main" data-x>알겠어요</button></div>');return}
  var sel=PH.filter(function(p){return S.sel[p.n]});
  sheet('<h2>이대로 제출할까요?</h2><p>'+TEAM.goal+'장'+(S.frame?', 액자 1장':'')+'. 제출하면 테이크마인드로 바로 전달되고, 그 뒤엔 바꿀 수 없어요.</p>'
   +'<div class="list">'+sel.map(function(p){return '<div><span>'+esc(label(p))+(S.frame===p.n?' | 액자':'')+'</span>'+esc(S.memo[p.n]||'')+'</div>'}).join('')+'</div>'

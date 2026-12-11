@@ -169,6 +169,11 @@ html,body,.view{touch-action:manipulation}
 .fold .body{padding:2px 14px 14px;font-size:13px;line-height:1.7;color:var(--ink)}
 .fold .body>span{display:block;margin:0 0 8px}.fold .body>span:last-child{margin:0}.fold .body a{color:inherit}
 .wrap .tx{margin:28px 0 0}
+.view{overscroll-behavior:contain}
+.view button{-webkit-tap-highlight-color:transparent}
+.nav{background:transparent!important;width:52px;height:96px;font-size:54px;text-shadow:0 1px 6px rgba(0,0,0,.55);transition:opacity .15s}
+.nav:active{opacity:.5}
+.stage img{-webkit-backface-visibility:hidden;backface-visibility:hidden;will-change:transform}
 </style>
 </head>
 <body>
@@ -311,24 +316,28 @@ function settle(){clampZ();if(z.s>1.2&&cur>=0)wantBig(cur);if(z.s>1.02&&!zTip){z
 function reset(){img.classList.remove('anim');z={s:1,x:0,y:0};apply();$('zb').classList.remove('on')}
 function vlist(){return LIST.length?LIST:PH}
 var lastZ=null,zbT=0,zTip=0;
-function openV(i,keep){cur=i;var p=PH[i];img.onload=function(){if(z.s>1.02){clampZ();apply()}};var b0=best(p);img.src=b0;img.dataset.lv=b0===fit(p)?'2':'1';
+var holding=false,hintN=0,LY=0,locked=false;
+function lockS(){if(locked)return;locked=true;LY=window.scrollY||0;var b=document.body.style;b.position='fixed';b.top=(-LY)+'px';b.left='0';b.right='0';b.width='100%';b.overflow='hidden';document.documentElement.style.overscrollBehavior='none'}
+function unlockS(){if(!locked)return;locked=false;var b=document.body.style;b.position='';b.top='';b.left='';b.right='';b.width='';b.overflow='';document.documentElement.style.overscrollBehavior='';window.scrollTo(0,LY)}
+function openV(i,keep,hold){cur=i;var p=PH[i];if(hold){holding=true;img.style.visibility='hidden'}img.onload=function(){if(z.s>1.02){clampZ();apply()}};var b0=best(p);img.src=b0;img.dataset.lv=b0===fit(p)?'2':'1';
  pre(fit(p)).then(function(r){if(r&&cur===i&&img.dataset.lv==='1'){img.src=r;img.dataset.lv='2'}});
  clearTimeout(bigT);if(keep&&keep.s>1.02)wantBig(i);else bigT=setTimeout(function(){wantBig(i)},1500);
  img.onerror=function(){if(!img.dataset.r){img.dataset.r=1;img.src=alt(p,1600);img.dataset.lv='2'}};img.dataset.r='';if(keep){img.classList.remove('anim');z={s:keep.s,x:keep.x,y:keep.y};apply()}else reset();
+ if(hold){var okd=false,fin=function(){if(okd)return;okd=true;holding=false;img.style.visibility='';if(cur===i)sides()};var tryd=function(){if(img.decode)img.decode().then(fin,function(){if(img.complete)fin()});else if(img.complete)fin()};img.addEventListener('load',tryd,{once:true});tryd();setTimeout(fin,450)}
  var L=vlist(),k=L.indexOf(p);$('vno').textContent=label(p);$('vpos').textContent=(SECS.length>1?SECS[p.s]+' | ':'')+(k+1)+' / '+L.length;
- $('vm').value=S.memo[p.n]||'';$('vm').disabled=!!S.done;$('view').classList.add('open');document.body.style.overflow='hidden';vstate();$('zh').style.opacity=1;setTimeout(function(){$('zh').style.opacity=0},2200);
- sides();[1,-1,2,-2,3,4].forEach(function(d){var q=L[k+d];if(q)pre(fit(q)).then(function(){if(cur>=0)sides()})})}
+ $('vm').value=S.memo[p.n]||'';$('vm').disabled=!!S.done;$('view').classList.add('open');lockS();vstate();if(!hold&&hintN<2){hintN++;$('zh').style.opacity=1;setTimeout(function(){$('zh').style.opacity=0},2200)}else $('zh').style.opacity=0;
+ if(!hold)sides();[1,-1,2,-2,3,4].forEach(function(d){var q=L[k+d];if(q)pre(fit(q)).then(function(){if(cur>=0)sides()})})}
 /* 옆으로 밀면 손가락을 따라 사진이 움직이고, 다음 사진이 미끄러져 들어와요 */
 var sideP=$('vside0'),sideN=$('vside1'),GAP=24,drag=false,sliding=false;
 function setSide(el,q,d){if(!q){el.style.visibility='hidden';el.dataset.i='';return}var u=best(q);if(el.getAttribute('src')!==u)el.src=u;el.dataset.i=q.i;el.style.visibility='';if(!drag&&!sliding){el.classList.remove('slide');el.style.transform='translateX('+(d*(stage.clientWidth+GAP))+'px)'}}
-function sides(){if(cur<0)return;var L=vlist(),k=L.indexOf(PH[cur]);setSide(sideP,L[k-1],-1);setSide(sideN,L[k+1],1)}
+function sides(){if(cur<0||holding)return;var L=vlist(),k=L.indexOf(PH[cur]);setSide(sideP,L[k-1],-1);setSide(sideN,L[k+1],1)}
 function slideTo(dx,anim){[img,sideP,sideN].forEach(function(el){el.classList.toggle('slide',!!anim)});var W=stage.clientWidth+GAP;img.style.transform='translate('+dx+'px,0px) scale(1)';sideP.style.transform='translateX('+(dx-W)+'px)';sideN.style.transform='translateX('+(dx+W)+'px)';if(anim)setTimeout(function(){if(!sliding)[img,sideP,sideN].forEach(function(el){el.classList.remove('slide')})},280)}
 window.addEventListener('resize',function(){if(cur>=0&&!drag&&!sliding)sides()});
 function go(d){if(cur<0||sliding)return;var L=vlist(),k=L.indexOf(PH[cur])+d;if(k<0||k>=L.length){slideTo(0,true);return}sliding=true;slideTo(-d*(stage.clientWidth+GAP),true);
- setTimeout(function(){[img,sideP,sideN].forEach(function(el){el.classList.remove('slide')});var old=PH[cur];sliding=false;retile(old);openV(L[k].i,null)},260)}
+ setTimeout(function(){[img,sideP,sideN].forEach(function(el){el.classList.remove('slide')});var old=PH[cur];sliding=false;retile(old);openV(L[k].i,null,d>0?sideN:sideP)},260)}
 function vstate(){var p=PH[cur],on=!!S.sel[p.n];$('vs').innerHTML='<button data-st="1" aria-label="'+(on?'하트 빼기':'하트')+'">'+hSvg(on,true)+'</button>';$('slab').textContent=(on?'골랐어요 | 한 번 더 누르면 빠져요':'하트를 누르거나 사진을 두 번 톡톡')+'  |  '+count()+' / '+TEAM.goal+'장';
  vmLabel();$('vf').classList.toggle('on',S.frame===p.n);$('vf').textContent=(S.frame===p.n?'✓ 액자 사진':'액자 사진으로')}
-function closeV(){$('view').classList.remove('open');document.body.style.overflow='';var p=PH[cur];cur=-1;if(p)retile(p);if(lvl)grid()}
+function closeV(){$('view').classList.remove('open');holding=false;img.style.visibility='';unlockS();var p=PH[cur];cur=-1;if(p)retile(p);if(lvl)grid()}
 function step(d){if(cur<0)return;if(z.s<=1.02){go(d);return}var L=vlist(),k=L.indexOf(PH[cur])+d;if(k<0||k>=L.length)return;var old=PH[cur];retile(old);openV(L[k].i,z.s>1.02?{s:z.s,x:z.x,y:z.y}:null)}
 $('zr').onclick=function(e){e.stopPropagation();lastZ={s:z.s,x:z.x,y:z.y};z={s:1,x:0,y:0};img.classList.add('anim');apply();setTimeout(function(){img.classList.remove('anim')},300);$('zb').classList.add('on');clearTimeout(zbT);zbT=setTimeout(function(){$('zb').classList.remove('on')},5000)};
 $('zb').onclick=function(e){e.stopPropagation();if(!lastZ)return;z={s:lastZ.s,x:lastZ.x,y:lastZ.y};clampZ();img.classList.add('anim');apply();setTimeout(function(){img.classList.remove('anim')},300)};
@@ -359,6 +368,7 @@ function up(e){var td=tapD;tapD=null;if(td&&pts.size===1&&!pinch&&z.s>1.02&&Math
  if(pts.size===0){live(false);if(z.s!==1||z.x||z.y)settle()}
  if(drag&&swipe&&pts.size===0){var dx=e.clientX-swipe.x,v=Math.abs(dx)/Math.max(1,Date.now()-swipe.t),W=stage.clientWidth;drag=false;if(Math.abs(dx)>W*.22||(v>.45&&Math.abs(dx)>30))go(dx<0?1:-1);else slideTo(0,true)}
  if(pts.size===0){pan=null;swipe=null}}
+$('view').addEventListener('touchmove',function(e){if(!e.target.closest('textarea'))e.preventDefault()},{passive:false});
 stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
 stage.addEventListener('wheel',function(e){e.preventDefault();var p=rel(e);zoomAt(p.x,p.y,z.s*(e.deltaY<0?1.15:1/1.15));clearTimeout(window._wz);window._wz=setTimeout(settle,150)},{passive:false});
 

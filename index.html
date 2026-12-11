@@ -158,18 +158,29 @@ html,body,.view{touch-action:manipulation}
 .cnt b{font-size:26px}
 .toast{top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 96px)!important}
 .vrow .btn{white-space:nowrap;padding:0 10px}
+.lead .l1{margin:0;font-size:15px;color:var(--ink)}.lead .l2{margin:2px 0 0;font-size:12px;color:var(--sub)}
+.dl{margin:0!important;padding:0!important;border:0!important}
+.fold{margin:12px 0 0;border:1px solid var(--line);border-radius:14px;background:#fafafa;max-width:560px}
+.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:11px 14px;font-size:13px;font-weight:500;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.fold>summary::-webkit-details-marker{display:none}
+.fold .s{flex:1;min-width:0}.fold .s small{display:block;font-size:11px;font-weight:400;color:var(--sub);margin-top:1px}
+.fold>summary:after{content:'';flex:none;width:7px;height:7px;border-right:1.5px solid var(--sub);border-bottom:1.5px solid var(--sub);transform:rotate(45deg);margin:-4px 2px 0 0;transition:transform .2s}
+.fold[open]>summary:after{transform:rotate(-135deg);margin-top:4px}
+.fold .body{padding:2px 14px 14px;font-size:13px;line-height:1.7;color:var(--ink)}
+.fold .body>span{display:block;margin:0 0 8px}.fold .body>span:last-child{margin:0}.fold .body a{color:inherit}
+.wrap .tx{margin:28px 0 0}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="logo">TAKEMIND<small>ART OF THE NATURAL</small></div>
   <h1 id="ttl"></h1>
-  <p class="lead" id="lead"></p>
+  <div class="lead" id="lead"></div>
   <section class="dl" id="dl" style="display:none"></section>
-  <a class="tx" id="tx" href="https://tikcx.com/n/tm-4ukmbquh?v=2" target="_blank" rel="noopener" style="display:none"><div class="t"><b>본식 날 하객 사진, 한곳에 모아드려요</b><span>QR 하나로 하객분들이 찍은 사진과 영상이 두 분 앨범에 모여요. 모바일 청첩장도 무료로 만들 수 있어요. 비용은 없어요^^</span></div><i>틱스 신청하기</i></a>
+  
 </header>
 <nav class="tabs" id="tabsNav"><div class="in" id="tabs"></div><div class="fb" id="fb"></div></nav>
-<main class="wrap"><div id="grid"><div class="load"><div class="sp"></div>사진을 불러오고 있어요</div></div><div class="more" id="more"></div></main>
+<main class="wrap"><div id="grid"><div class="load"><div class="sp"></div>사진을 불러오고 있어요</div></div><div class="more" id="more"></div><a class="tx" id="tx" href="https://tikcx.com/n/tm-4ukmbquh?v=2" target="_blank" rel="noopener" style="display:none"><div class="t"><b>본식 날 하객 사진, 한곳에 모아드려요</b><span>QR 하나로 하객분들이 찍은 사진과 영상이 두 분 앨범에 모여요. 모바일 청첩장도 무료로 만들 수 있어요. 비용은 없어요^^</span></div><i>틱스 신청하기</i></a></main>
 <div class="bar" id="bar" style="display:none"><div class="in">
   <div class="cnt"><b id="cn">0</b> / <span id="gl">0</span>장 골랐어요<small id="lv"></small><div class="meter"><i id="mt"></i></div></div>
   <button class="btn main" id="subBtn">제출하기</button>
@@ -222,7 +233,7 @@ function boot(d){
   // 사진 목록에 없는 번호는 정리
   var names={};PH.forEach(function(p){names[p.n]=1});Object.keys(S.sel).forEach(function(k){if(!names[k])delete S.sel[k]});
   $('ttl').textContent=TEAM.bride+' 신부님'+(TEAM.groom?', '+TEAM.groom+' 신랑님':'');
-  $('lead').innerHTML=esc(TEAM.kind)+' 사진 중 <b>'+TEAM.goal+'</b>장을 골라주세요. 마음에 드는 사진은 <b>하트</b>를 누르거나 사진을 <b>두 번 톡톡</b> 눌러주세요. 한 번 누르면 크게 볼 수 있어요.'+(TEAM.frameReq?'<br>고른 사진 중 <b>액자 사진 1장</b>도 골라주세요.':'')+dlLink()+preNote();
+  $('lead').innerHTML='<p class="l1">사진 <b>'+TEAM.goal+'장</b>을 골라주세요'+(TEAM.frameReq?' | 그중 <b>액자 1장</b>도요':'')+'</p><p class="l2">'+(TEAM.frameReq?'♡ 하트나 두 번 톡톡 | 사진을 크게 열면 액자도 고를 수 있어요':'♡ 하트나 두 번 톡톡으로 골라요 | 한 번 누르면 크게 봐요')+'</p>'+dlLink()+preNote();
   renderDl();$('tx').style.display=TEAM.kind==='스촬'?'':'none';
   $('gl').textContent=TEAM.goal;$('bar').style.display='';
   if(SECS.length<2)$('tabs').style.display='none';
@@ -377,14 +388,14 @@ $('pn').addEventListener('click',function(e){if(e.target.id==='goDl'){$('sheet')
 function hasDl(){var d=TEAM&&TEAM.dl;return !!(d&&((d.full||[]).length||(d.re||[]).length||(d.ref||[]).length))}
 function dlLink(){return ''}
 // 2026-12-10: 대표님 스촬 팀(미리셀렉만 올린 팀) 안내. 문구는 대표님이 쓴 그대로
-function preNote(){if(!TEAM||!TEAM.pre)return '';return '<span class="pre"><span>셀렉 화면에는 셀렉하시기 편하시도록 <b>작가가 현장에서 미리 골라본 사진들(작가 셀렉본)</b>만 올려두었어요^^ 이 사진들로만 셀렉이 괜찮으시면 천천히 보시고 마음에 드는 사진을 골라주세요!</span><span>다만 <b>원본도 꼭 한번 보시길 바라요</b>^^ 현장에서 체크해본 사진들이라 원본에 더 마음에 드는 사진이 있을 수 있어요.</span><span>원본에서 고르고 싶으시면 원본을 다운로드 받아서 고르신 사진을 그대로 폴더에 모아 압축해서 메일(<a href="mailto:takemind.official@gmail.com">takemind.official@gmail.com</a>)로 보내주세요 :) 파일명은 바꾸지 마시고, 액자 사진만 파일명 끝에 "액자"라고 붙여주세요.</span><span>셀렉 링크는 <b>1달 동안만</b> 열려 있고 그 뒤에는 삭제되며 연장이 불가능합니다. <b>풀사이즈 원본과 리사이즈 원본, 작가 셀렉본은 꼭 미리 다운로드 받아두세요!</b></span></span>'}
-function renderDl(){if(!hasDl())return;var d=TEAM.dl,h='<h3>원본 사진 다운로드</h3><p>용량이 커서 <b>PC에서</b> 받아주세요. 링크는 한 달 동안 열려 있으니 그 안에 꼭 받아서 보관해 주세요.<br><b>버튼을 누르면 새 창이 열려요. 왼쪽 위 [다운로드 폴더]를 누르면 사진 전체가 압축파일 하나로 한 번에 받아져요.</b> 폰에서는 아래 사진을 넘겨 보고, 마음에 드는 사진은 크게 연 뒤 길게 눌러 저장하면 돼요.</p><div class="g">';
+function preNote(){if(!TEAM||!TEAM.pre)return '';return '<details class="fold"><summary><span class="s">작가 셀렉본만 올려뒀어요<small>원본에서 고르고 싶으시면 눌러서 안내 보기</small></span></summary><div class="body"><span>셀렉 화면에는 셀렉하시기 편하시도록 <b>작가가 현장에서 미리 골라본 사진들(작가 셀렉본)</b>만 올려두었어요^^ 이 사진들로만 셀렉이 괜찮으시면 천천히 보시고 마음에 드는 사진을 골라주세요!</span><span>다만 <b>원본도 꼭 한번 보시길 바라요</b>^^ 현장에서 체크해본 사진들이라 원본에 더 마음에 드는 사진이 있을 수 있어요.</span><span>원본에서 고르고 싶으시면 원본을 다운로드 받아서 고르신 사진을 그대로 폴더에 모아 압축해서 메일(<a href="mailto:takemind.official@gmail.com">takemind.official@gmail.com</a>)로 보내주세요 :) 파일명은 바꾸지 마시고, 액자 사진만 파일명 끝에 "액자"라고 붙여주세요.</span><span>셀렉 링크는 <b>1달 동안만</b> 열려 있고 그 뒤에는 삭제되며 연장이 불가능합니다. <b>풀사이즈 원본과 리사이즈 원본, 작가 셀렉본은 꼭 미리 다운로드 받아두세요!</b></span></div></details>'}
+function renderDl(){if(!hasDl())return;var d=TEAM.dl,h='<details class="fold"><summary><span class="s">원본 사진 다운로드<small>1달 뒤 삭제돼요 | 꼭 미리 받아두세요</small></span></summary><div class="body"><p>용량이 커서 <b>PC에서</b> 받아주세요. 링크는 한 달 동안 열려 있으니 그 안에 꼭 받아서 보관해 주세요.<br><b>버튼을 누르면 새 창이 열려요. 왼쪽 위 [다운로드 폴더]를 누르면 사진 전체가 압축파일 하나로 한 번에 받아져요.</b> 폰에서는 아래 사진을 넘겨 보고, 마음에 드는 사진은 크게 연 뒤 길게 눌러 저장하면 돼요.</p><div class="g">';
  var nm=function(a,k){return a.length>1?' '+(k+1):''};
  (d.full||[]).forEach(function(u,k){h+='<a class="full" href="'+esc(u)+'" target="_blank" rel="noopener"><b>풀사이즈 다운로드'+nm(d.full,k)+'</b><span>풀사이즈 | 인화, 보관용</span></a>'});
  (d.re||[]).forEach(function(u,k){h+='<a href="'+esc(u)+'" target="_blank" rel="noopener"><b>리사이즈 다운로드'+nm(d.re,k)+'</b><span>가벼운 버전 | SNS용</span></a>'});
  (d.ref||[]).forEach(function(u,k){h+='<a href="'+esc(u)+'" target="_blank" rel="noopener"><b>작가 셀렉본 다운로드'+nm(d.ref,k)+'</b><span>작가가 먼저 골라본 사진</span></a>'});
  
- $('dl').innerHTML=h+'</div>';$('dl').style.display=''}
+ $('dl').innerHTML=h+'</div></div></details>';$('dl').style.display=''}
 $('pn').onclick=function(e){if(e.target.closest('[data-x]'))$('sheet').classList.remove('open')};
 })();
 </script>

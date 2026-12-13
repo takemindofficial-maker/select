@@ -238,7 +238,8 @@ function boot(d){
   // 사진 목록에 없는 번호는 정리
   var names={};PH.forEach(function(p){names[p.n]=1});Object.keys(S.sel).forEach(function(k){if(!names[k])delete S.sel[k]});
   $('ttl').textContent=TEAM.bride+' 신부님'+(TEAM.groom?', '+TEAM.groom+' 신랑님':'');
-  $('lead').innerHTML='<p class="l1">사진 <b>'+TEAM.goal+'장</b>을 골라주세요'+(TEAM.frameReq?' | 그중 <b>액자 1장</b>도요':'')+'</p><p class="l2">'+(TEAM.frameReq?'♡ 하트나 두 번 톡톡 | 사진을 크게 열면 액자도 고를 수 있어요':'♡ 하트나 두 번 톡톡으로 골라요 | 한 번 누르면 크게 봐요')+'</p>'+dlLink()+preNote();
+  $('lead').innerHTML='<p class="l1">사진 <b>'+TEAM.goal+'장</b>을 골라주세요'+(TEAM.frameReq?' | 그중 <b>액자 1장</b>도요':'')+'</p><p class="l2">'+((TEAM.frameReq||TEAM.frameOpt)?'♡ 하트나 두 번 톡톡 | 사진을 크게 열면 액자도 고를 수 있어요':'♡ 하트나 두 번 톡톡으로 골라요 | 한 번 누르면 크게 봐요')+'</p>'+dlLink()+preNote();
+  /* 2026-12-13: 액자 버튼은 액자가 있는 팀만 (스촬, 가족사진 필수 | 본식은 Flow에 액자를 넣은 팀만 선택) */ $('vf').style.display=(TEAM.frameReq||TEAM.frameOpt)?'':'none';
   renderDl();$('tx').style.display=TEAM.kind==='스촬'?'':'none';
   $('gl').textContent=TEAM.goal;$('bar').style.display='';
   if(SECS.length<2)$('tabs').style.display='none';
